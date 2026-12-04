@@ -1,0 +1,66 @@
+<!-- //How to get an html element node(that is also an object) in JavaScript code dynamically
+
+document.querySelector(id/class/tag)-> get the 1st matching element
+document.querySelectorAll(id/class/tag)-> get the list of matching elements
+document.getElementById(id)-> get the 1st matching element
+document.getElementByClassName(class)-> get the list of matching element
+document.getElementByTagName(tag)-> get the list of matching element
+
+// changing in dom element
+// textContent or InnerHTML can be changed
+// we can change attribute
+// elementVariable.classList.add(you can pass the class names comma separated here to add in
+existing class)
+// elementVariable.classList.remove(pass comma separated names of the classes you wants to remove)
+// elementVariable.classList.toggle(give the class you wants to toggle)
+
+setAttribute(attributeName,attribute New value);
+element.className // so for using this make sure you cross check the actually JavaScript
+representation
+
+// events -> click, input,focus,blur,change -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .c{
+            height: 100vh;
+            width: 100vw;
+            background-color: aqua;
+        }
+        .c2{
+            background-color: brown;
+        }
+        .btn{
+            border-radius: 20%;
+        }
+    </style>
+</head>
+<body>
+    <!-- <div class="c">
+        <button id="btn">Change Color</button>
+
+        <p >
+            This is before click
+        </p>
+        <input >
+
+
+    </div> -->
+    <div>
+        <h1 class="val" style="margin-left:48vw; margin-bottom:200px;">Dice</h1>
+        <div style="display: flex; grid-template-columns: 100px 100px 100px; justify-content: 
+        space-around;">
+        
+        <button class="btn btnp">+</button>
+        <!-- <button class="btn btnr">^</button>
+        <button class="btn btns">-</button> -->
+        </div>
+    </div>
+    <script src="event.js"></script>
+</body>
+</html>

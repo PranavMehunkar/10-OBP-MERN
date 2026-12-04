@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .c{
+            height: 100vh;
+            width: 100vw;
+            background-color: aqua;
+        }
+        .c2{
+            background-color: brown;
+        }
+        .btn{
+            border-radius: 20%;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1 class="val" style="margin-left:48vw; margin-bottom:200px;">Dice</h1>
+        <div style="display: flex; grid-template-columns: 100px 100px 100px; justify-content: 
+        space-around;">
+        
+        <button class="btn btnp">+</button>
+        <button class="btn btnr">^</button>
+        <button class="btn btns">-</button>
+        </div>
+        <div id="ev" style="align-items: center;">
+            <h1 style="margin-left: 30vw;">This is tracking the counter history</h1>
+
+            <h4 style="margin-left: 33vw;">List ends here</h4>
+        </div>
+    </div>
+
+    <form>
+        <label for="name">Name:</label>
+        <input value="" id="name" name="userName" placeholder="Enter Your Name" type="text">
+        <br>
+        <label for="email">Email:</label>
+        <input value="" id="email" name="Email" placeholder="Enter Your Email" type="email">
+        <br>
+        <label for="name">Password</label>
+        <input value="" id="pass" name="usss" placeholder="Enter Your Pass">
+        <br>
+         <label for="name">Roll no</label>
+        <input value="" id="roll" name="rollno" placeholder="Enter Your Roll No">
+        <br>
+
+        <label for="city">Select The city</label>
+        <select id="city" name="userCity">
+            <option value="P">Pune</option>
+            <option value="M">Mumbai</option>
+            <option value="S">Satara</option>
+        </select>
+        <button type="button" id="mybutton">Submit</button>
+    </form>
+    <script src="create.js"></script>
+</body>
+</html>
