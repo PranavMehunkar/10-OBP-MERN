@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Registration Form</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 30px;
+    }
+
+    .form {
+      width: 350px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+    }
+
+    input, select, button {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      box-sizing: border-box;
+    }
+
+    #output {
+      color: blue;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form">
+    <h2>Create Account</h2>
+
+    <input
+      type="text"
+      id="username"
+      placeholder="Enter username"
+    >
+
+    <input
+      type="email"
+      id="email"
+      placeholder="Enter email"
+    >
+
+    <select id="country">
+      <option value="">Select country</option>
+      <option value="India">India</option>
+      <option value="USA">USA</option>
+      <option value="UK">UK</option>
+    </select>
+
+    <button id="submitBtn">Submit</button>
+
+    <p id="output"></p>
+  </div>
+
+  <script>
+    let input=document.getElementById("username");
+    let para=document.getElementById("output");
+
+    input.addEventListener('input',function(event){
+        para.innerText=input.value;
+    })
+
+    let email=document.getElementById("email");
+    email.addEventListener("focus",function(event){
+        para.innerHTML="Email field is active";
+    })
+
+    email.addEventListener("blur",function(event){
+        para.innerHTML="You left the email field";
+    })
+
+    let country=document.getElementById("country");
+    country.addEventListener("change",function(event){
+        console.log(country.value);
+    })
+
+    let btn=document.getElementById("submitBtn");
+    btn.addEventListener("click",function(event){
+        para.innerHTML="Registration submitted";
+    })
+
+  </script>
+
+</body>
+</html>

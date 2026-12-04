@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Product Catalog</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 30px;
+    }
+
+    .product {
+      padding: 15px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+
+    .featured {
+      background: lightyellow;
+      border: 2px solid orange;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="heading">Product Catalog</h1>
+
+  <div class="product" data-price="1000">
+    <h3>Keyboard</h3>
+    <p>Mechanical Keyboard</p>
+  </div>
+
+  <div class="product" data-price="2000">
+    <h3>Mouse</h3>
+    <p>Wireless Mouse</p>
+  </div>
+
+  <div class="product" data-price="3000">
+    <h3>Monitor</h3>
+    <p>Full HD Monitor</p>
+  </div>
+
+  <p id="summary"></p>
+
+  <script>
+    let heading=document.getElementById('heading');
+    heading.textContent="My Product Store";
+
+    let products=document.querySelectorAll('.product');
+    console.log(products.length);
+
+    console.log(products[0]);
+
+    let p1=document.querySelectorAll('div h3');
+    let p11=document.querySelector('h3');
+    console.log(p11[0]);
+
+    // products[0].className="product featured";
+
+    products[0].setAttribute('class','product featured');
+
+    console.log(products[1].getAttribute('data-price'));
+
+    products[2].setAttribute('data-price','72727');
+    console.log(products[2].getAttribute('data-price'));
+
+    let p2=products[1];
+    let heading2=p2.querySelector('h3');
+    heading2.textContent="Gaming Mouse";
+
+    let c=products.length;
+    let sum=document.querySelector('#summary');
+    sum.textContent=c;
+  </script>
+
+</body>
+</html>

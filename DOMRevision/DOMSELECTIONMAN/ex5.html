@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Profile Card</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 30px;
+    }
+
+    .profile {
+      width: 300px;
+      padding: 20px;
+      background: #eee;
+      border-radius: 10px;
+    }
+
+    .dark {
+      background: #222;
+      color: white;
+    }
+
+    .highlight {
+      border: 3px solid green;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="profileCard" class="profile">
+    <h2>John Doe</h2>
+    <p>Frontend Developer</p>
+  </div>
+
+  <script>
+    let profile=document.getElementById('profileCard');
+    console.log(profile.className);
+    profile.className="profile dark highlight";
+    console.log(profile.className);
+  </script>
+
+</body>
+</html>

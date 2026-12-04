@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bank Balance Tracker</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 30px;
+    }
+
+    .bank {
+      width: 320px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+    }
+
+    button {
+      padding: 10px;
+      margin: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bank">
+    <h2>My Bank Account</h2>
+
+    <button id="depositBtn">Deposit ₹500</button>
+    <button id="withdrawBtn">Withdraw ₹500</button>
+  </div>
+
+  <script>
+    let balance=5000;
+
+    let deposit=document.getElementById("depositBtn");
+    deposit.addEventListener("click",function(event){
+        balance+=500;
+        console.log(balance)
+    })
+
+    let withdraw=document.getElementById("withdrawBtn");
+    withdraw.addEventListener("click",function(event){
+        if(balance>=500){
+            balance-=500;
+            console.log(balance)
+        }
+        else {
+            console.log("Insufficient balance");
+        }
+        
+    })
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .student-card {
+            padding: 15px;
+            background: #dbeafe;
+            border-left: 5px solid #2563eb;
+            border-radius: 8px;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Student Dashboard</h2>
+        <p>Student Records</p>
+
+        <div id="studentContainer">
+            <!-- Student card should appear here -->
+        </div>
+        <hr>
+
+    </div>
+
+    <script>
+        let studentCard=document.createElement('div');
+        studentCard.setAttribute('class','student-card');
+
+        studentCard.textContent="Rahul Sharma - JavaScript Student";
+        console.log(studentCard);
+
+        let studentCard1=document.createElement('div');
+        studentCard1.setAttribute('class','student-card');
+
+        studentCard1.textContent="Rahul Singh - JavaScript Student";
+        console.log(studentCard1);
+        par.appendChild(studentCard1);
+
+        let outpar=document.getElementsByClassName("container")[0];
+        outpar.appendChild(studentCard);
+
+        let par=document.getElementById('studentContainer');
+        par.appendChild(studentCard);
+       
+    </script>
+
+</body>
+</html>

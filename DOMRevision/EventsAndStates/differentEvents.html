@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Form Interaction</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 30px;
+    }
+
+    input, select {
+      display: block;
+      padding: 10px;
+      margin: 12px 0;
+      width: 250px;
+    }
+
+    #output {
+      margin-top: 20px;
+      color: blue;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>User Information</h2>
+
+  <label>Name</label>
+  <input type="text" id="nameInput" placeholder="Enter your name">
+  <label>Age</label>
+  <input type="number" id="ageInput" placeholder="Enter your age">
+  <label>Choose your course</label>
+  <select id="courseSelect">
+    <option value="">Select a course</option>
+    <option value="MERN">MERN Stack</option>
+    <option value="Python">Python</option>
+    <option value="Java">Java</option>
+  </select>
+
+  <p id="output">Interact with the form to see events.</p>
+
+  <script>
+    let dropdown=document.getElementById('courseSelect');
+
+    dropdown.addEventListener('change',function(event){
+      console.log(dropdown.value);
+    })
+
+    let ninpt=document.getElementById('nameInput');
+    ninpt.addEventListener('input',function(event){
+      console.log(ninpt.value+1);
+    })
+
+    ninpt.addEventListener('focus',function(event){
+      let p=document.getElementById('output');
+      p.textContent="Name input focused";
+    });
+
+    ninpt.addEventListener('blur',function(event){
+      let p=document.getElementById('output');
+      p.textContent="Name input lost focus";
+    })
+
+    let age=document.getElementById("ageInput");
+    age.addEventListener('input',function(event){
+      console.log(age.value-1);
+    })
+
+  </script>
+
+</body>
+</html>

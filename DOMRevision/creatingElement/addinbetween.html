@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course List</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        li {
+            background: #e0f2fe;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 6px;
+            list-style-position: inside;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Available Courses</h2>
+
+        <ul id="courseList">
+            <li>HTML</li>
+            <li id="css">CSS</li>
+            <li id="react">React</li>
+        </ul>
+    </div>
+
+    <script>
+        let li1=document.createElement('li');
+        li1.textContent="Node.js";
+
+        let par=document.getElementById("courseList");
+        let c2=document.getElementById('css');
+
+        par.insertBefore(li1,null);
+    </script>
+
+</body>
+</html>

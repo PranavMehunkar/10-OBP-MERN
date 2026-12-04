@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mini Game Dashboard</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 30px;
+    }
+
+    .section {
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      width: 350px;
+    }
+
+    button, input {
+      padding: 10px;
+      margin: 5px 0;
+    }
+
+    .result {
+      font-weight: bold;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="heading">Mini Game Dashboard</h1>
+
+  <div class="section">
+    <h2>Counter</h2>
+    <p id="counter" class="result">0</p>
+
+    <button id="increaseBtn">Increase</button>
+    <button id="decreaseBtn">Decrease</button>
+    <button id="resetBtn">Reset</button>
+  </div>
+
+  <div class="section">
+    <h2>Random Number</h2>
+    <p id="randomResult" class="result">?</p>
+
+    <button id="randomBtn">Generate</button>
+  </div>
+
+  <div class="section">
+    <h2>Username Preview</h2>
+
+    <input
+      type="text"
+      id="username"
+      placeholder="Enter username"
+    >
+
+    <p id="preview">Your name will appear here.</p>
+  </div>
+
+  <script>
+    let heading=document.getElementById("heading");
+    heading.textContent="My Interactive Dashboard"
+    console.log(heading);
+
+    let counter=0
+    let display=document.getElementById("counter")
+
+    let inc=document.getElementById("increaseBtn")
+    inc.addEventListener("click",function(event){
+        counter++
+        display.textContent=counter
+        console.log(counter);
+    })
+
+    let dec=document.getElementById("decreaseBtn")
+    dec.addEventListener("click",function(event){
+        counter--;
+        display.textContent=counter
+        console.log(counter)
+    })
+
+    let reset=document.getElementById("resetBtn")
+    reset.addEventListener("click",function(event){
+        counter=0;
+        display.textContent=counter
+        console.log(counter)
+    })
+
+    let btn=document.getElementById("randomBtn")
+    
+    btn.addEventListener("click",function(event){
+        random=1+49*Math.random()
+        random=Math.floor(random)
+
+        let result=document.getElementById("randomResult");
+        result.textContent=random;
+        console.log(random);
+    })
+  
+    let input=document.getElementById("username")
+    let para=document.getElementById("preview")
+
+    input.addEventListener("input",function(event){
+        para.textContent=input.value
+    })
+
+    input.addEventListener("focus",function(event){
+        para.textContent="Typing your name..."
+    })
+
+    input.addEventListener("blur",function(event){
+        console.log(input.value)
+    })
+  </script>
+
+</body>
+</html>

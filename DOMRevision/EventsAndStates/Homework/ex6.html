@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lucky Number Generator</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 30px;
+    }
+
+    .box {
+      width: 300px;
+      padding: 20px;
+      text-align: center;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+    }
+
+    #result {
+      font-size: 40px;
+      font-weight: bold;
+    }
+
+    button {
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>Your Lucky Number</h2>
+
+    <p id="result">?</p>
+
+    <button id="generateBtn">Generate Number</button>
+  </div>
+
+  <script>
+    let btn=document.getElementById("generateBtn");
+
+    
+
+    btn.addEventListener("click",function(event){
+        let random=1+Math.floor(99*Math.random());
+        console.log(random);
+
+        let para=document.getElementById("result")
+        para.textContent=random;
+
+    })
+  </script>
+
+</body>
+</html>

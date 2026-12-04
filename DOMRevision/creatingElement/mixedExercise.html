@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: #2563eb;
+            color: white;
+        }
+
+        #taskList {
+            margin-top: 20px;
+            padding: 0;
+        }
+
+        .task {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: #f1f5f9;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .remove-btn {
+            background: #dc2626;
+        }
+
+         .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .notice {
+            padding: 15px;
+            margin: 10px 0;
+            background: #fee2e2;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .notice.active {
+            background: #dcfce7;
+        }
+
+        button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            background: #dc2626;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #b91c1c;
+        }
+
+        .active-label {
+            color: #15803d;
+            font-size: 13px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>My Task Manager</h2>
+
+        <div class="input-area">
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Enter a task"
+            >
+
+            <button id="addTaskBtn">Add Task</button>
+        </div>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+       let taskInput=document.getElementById('taskInput');
+       let btn=document.getElementById('addTaskBtn');
+
+       btn.addEventListener('click',function(event){
+        if(!taskInput.value)return;
+
+        let task=document.createElement('div');
+        task.className="notice";
+
+        let text=document.createElement('span');
+        text.textContent=taskInput.value;
+        taskInput.value='';
+
+        let button=document.createElement('button');
+        button.textContent='Remove';
+
+        button.addEventListener('click',function(event){
+            task.remove();
+        })
+
+        task.append(text,button);
+
+        let taskList=document.getElementById('taskList');
+        taskList.appendChild(task);
+       })
+
+    </script>
+
+</body>
+</html>
+
+<!--      <div class="notice" id="oldTimetable">
+                <span >Old timetable</span>
+                <button id="removeTimetable">Remove</button>
+            </div> -->
+ 

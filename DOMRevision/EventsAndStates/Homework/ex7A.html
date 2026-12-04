@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Score Counter</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        .container {
+            width: 350px;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h2 {
+            color: #1e293b;
+            margin-bottom: 20px;
+        }
+
+        #score {
+            font-size: 50px;
+            font-weight: bold;
+            color: #2563eb;
+            margin-bottom: 25px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 15px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        #addBtn {
+            background-color: #16a34a;
+        }
+
+        #subtractBtn {
+            background-color: #dc2626;
+        }
+
+        #resetBtn {
+            background-color: #64748b;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Score Counter</h2>
+
+        <div id="score">0</div>
+
+        <div class="buttons">
+            <button id="addBtn">Add 10</button>
+            <button id="subtractBtn">Subtract 5</button>
+            <button id="resetBtn">Reset</button>
+        </div>
+    </div>
+
+    <script>
+        let score=0;
+        let display=document.getElementById("score")
+
+        let add=document.getElementById("addBtn");
+        add.addEventListener("click",function(event){
+            score+=10;
+            console.log(score)
+            display.innerText=score;
+        })
+
+        let subtract=document.getElementById("subtractBtn");
+        subtract.addEventListener("click",function(event){
+            if(score>=5){
+                score-=5 
+            }
+            display.textContent=score;
+            console.log(score);
+        })
+
+        let reset=document.getElementById("resetBtn");
+        reset.addEventListener("click",function(event){
+            score=0;
+            console.log(score);
+            display.innerText=score;
+        })
+    </script>
+</body>
+</html>

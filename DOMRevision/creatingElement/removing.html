@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remove Announcements</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .notice {
+            padding: 15px;
+            margin: 10px 0;
+            background: #fee2e2;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .notice.active {
+            background: #dcfce7;
+        }
+
+        button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            background: #dc2626;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #b91c1c;
+        }
+
+        .active-label {
+            color: #15803d;
+            font-size: 13px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Announcement Management</h2>
+        <div id="noticeContainer">
+            <div class="notice" id="oldTimetable">
+                <span id="txt">Old timetable</span>
+                <button id="removeTimetable">Remove</button>
+            </div>
+            <div class="notice" id="workshop">
+                <span>Workshop registration closed</span>
+                <button id="removeWorkshop">Remove</button>
+            </div>
+            <div class="notice active">
+                <span>New placement drive announced</span>
+                <span class="active-label">Active</span>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+     let oldBtn=document.getElementById("removeTimetable");
+
+     oldBtn.addEventListener("click",function(event){
+        let oldTime=document.getElementById('oldTimetable');
+        let text=document.getElementById('txt');
+        oldTime.remove();
+     });
+
+     let workShopb=document.getElementById('removeWorkshop');
+     workShopb.addEventListener('click',function(event){
+        let removeWorkshop=document.getElementById("workshop");
+        let par=document.getElementById('noticeContainer');
+        par.removeChild(removeWorkshop);
+     })
+     
+
+
+    </script>
+
+</body>
+</html>

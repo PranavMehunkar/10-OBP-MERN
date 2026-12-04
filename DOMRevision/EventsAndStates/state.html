@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Temperature Tracker</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 30px;
+    }
+
+    .box {
+      width: 300px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>Temperature</h2>
+    <button id="increaseBtn">Increase</button>
+    <button id="decreaseBtn">Decrease</button>
+  </div>
+
+  <script>
+   let temperature=25;
+   let ib=document.getElementById('increaseBtn');
+
+   ib.addEventListener('click',function(event){
+    temperature++;
+    console.log(temperature);
+   })
+
+   let db=document.getElementById('decreaseBtn');
+
+   db.addEventListener('click',function(event){
+    temperature--;
+    console.log(temperature);
+   })
+  </script>
+
+</body>
+</html>

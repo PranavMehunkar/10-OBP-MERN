@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Product Dashboard</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 30px;
+    }
+
+    .product {
+      padding: 15px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+
+    .featured {
+      background: lightyellow;
+      border: 2px solid orange;
+    }
+
+    .badge {
+      background: lightgreen;
+      padding: 5px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="heading">Store Dashboard</h1>
+
+  <div class="product" data-category="electronics">
+    <h3>Keyboard</h3>
+    <p class="price" data-price="1500">₹1500</p>
+  </div>
+
+  <div class="product" data-category="accessories">
+    <h3>Mouse</h3>
+    <p class="price" data-price="800">₹800</p>
+  </div>
+
+  <div class="product" data-category="electronics">
+    <h3>Monitor</h3>
+    <p class="price" data-price="12000">₹12000</p>
+  </div>
+
+  <div id="summary"></div>
+
+  <script src="ex6.js"></script>
+
+</body>
+</html>

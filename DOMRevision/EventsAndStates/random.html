@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Random Number Generator</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 30px;
+    }
+
+    .box {
+      width: 300px;
+      padding: 20px;
+      text-align: center;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+    }
+
+    #number {
+      font-size: 40px;
+      font-weight: bold;
+    }
+
+    button {
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>Random Number</h2>
+    <p id="number">?</p>
+    <button id="generateBtn">Generate</button>
+  </div>
+
+  <script>
+    let btn= document.getElementById('generateBtn');
+
+    btn.addEventListener('click',function(event){
+      let randomNum = 1+9*Math.random();
+      randomNum=Math.floor(randomNum);
+      console.log(randomNum);
+
+    let p= document.getElementById('number');
+    p.textContent=randomNum;
+         
+    })
+    
+        
+
+  </script>
+
+</body>
+</html>

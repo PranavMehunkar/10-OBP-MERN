@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Shopping Cart</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 30px;
+    }
+
+    .cart {
+      width: 300px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      cursor: pointer;
+    }
+
+    #count {
+      font-size: 24px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cart">
+    <h2>Shopping Cart</h2>
+
+    <p>Items in cart: <span id="count">0</span></p>
+
+    <button id="addBtn">Add Item</button>
+    <button id="removeBtn">Remove Item</button>
+  </div>
+
+  <script>
+   let cartCount=0;
+   let c=document.getElementById('count');
+
+   let ib=document.getElementById('addBtn');
+   let db=document.getElementById('removeBtn');
+
+   ib.addEventListener('click',function(event){
+    cartCount++;
+    c.textContent=cartCount;
+    console.log(cartCount);
+   })
+
+   db.addEventListener('click',function(event){
+    if(cartCount>0)
+        {cartCount--;
+        c.textContent=cartCount;
+    }
+    console.log(cartCount);
+   })
+  </script>
+
+</body>
+</html>

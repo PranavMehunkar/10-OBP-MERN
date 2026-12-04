@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcement Board</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .announcement {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .important {
+            background: #fef3c7;
+            border-left: 5px solid #f59e0b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>College Announcements</h2>
+
+        <div id="announcementBoard">
+
+            <p class="announcement">
+                Welcome to the new semester!
+            </p>
+
+            <p class="announcement">
+                Library will remain open until 6 PM.
+            </p>
+
+        </div>
+    </div>
+    <script>
+      let para1=document.createElement('p');
+      let para2=document.createElement('p');
+      para1.textContent="Assignment submission deadline: Friday.";
+      para2.textContent="Important: Tomorrow's class starts at 10 AM.";
+      para1.className="announcement";
+      para2.className="announcement";
+      console.log(para1);
+
+      let par=document.getElementById('announcementBoard');
+      par.prepend(para1,para2,"Rajat");
+    </script>
+
+</body>
+</html>

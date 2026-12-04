@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter App</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .counter-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 350px;
+        }
+
+        h1 {
+            color: #1e293b;
+            margin-bottom: 25px;
+        }
+
+        #count {
+            font-size: 60px;
+            font-weight: bold;
+            color: #2563eb;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            color: white;
+        }
+
+        #increment {
+            background-color: #16a34a;
+        }
+
+        #decrement {
+            background-color: #dc2626;
+        }
+
+        #reset {
+            background-color: #64748b;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="counter-container">
+        <h1>Counter App</h1>
+        <div id="count">0</div>
+
+        <div class="buttons">
+            <button id="increment">Increment</button>
+            <button id="decrement">Decrement</button>
+            <button id="reset">Reset</button>
+        </div>
+    </div>
+
+    <script>
+        let counter=0;
+
+        let countdisplay=document.getElementById("count");
+
+        let ib=document.getElementById("increment");
+        ib.addEventListener('click',function(event){
+            counter++;
+            countdisplay.innerHTML=counter;
+        })
+
+        let db=document.getElementById("decrement");
+        db.addEventListener('click',function(event){
+            counter--;
+            countdisplay.innerHTML=counter
+        })
+
+        let reset=document.getElementById("reset");
+        reset.addEventListener('click',function(event){
+            counter=0
+            countdisplay.innerHTML=counter
+        })
+        
+
+    </script>
+
+</body>
+</html>

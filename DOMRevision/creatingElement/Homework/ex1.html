@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Badge</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .product {
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 10px;
+        }
+
+        .discount-badge {
+            background: #dc2626;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Product Details</h2>
+
+        <div class="product">
+            <h3>Wireless Headphones</h3>
+            <p>Price: ₹2,499</p>
+            <p>Discount badge will be generated.</p>
+        </div>
+    </div>
+
+    <script>
+        let span=document.createElement("span")
+        span.textContent="30% OFF";
+        span.className="discount-badge";
+        console.log(span);
+
+
+    </script>
+
+</body>
+</html>

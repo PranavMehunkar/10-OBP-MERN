@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Expense Tracker</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 30px;
+    }
+
+    .tracker {
+      width: 350px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+    }
+
+    input, button {
+      padding: 10px;
+      margin: 5px 0;
+    }
+
+    #total {
+      font-size: 24px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="tracker">
+    <h2>Expense Tracker</h2>
+
+    <p>Total Expenses: ₹<span id="total">0</span></p>
+
+    <input
+      type="number"
+      id="expenseInput"
+      placeholder="Enter expense"
+    >
+
+    <button id="addBtn">Add Expense</button>
+    <button id="resetBtn">Reset Expenses</button>
+  </div>
+
+  <script>
+    let totalExpense=0;
+
+    let input=document.getElementById("expenseInput");
+    console.log(input)
+    let total=document.getElementById("total");
+    console.log(total)
+    let add=document.getElementById("addBtn");
+    console.log(add)
+    let reset=document.getElementById("resetBtn");
+    console.log(reset)
+
+    add.addEventListener("click",function(event){
+        totalExpense+=Number(input.value);
+        total.innerHTML=totalExpense;
+
+        console.log(totalExpense);
+        let amount=Number(input.value);
+
+        if(input.value.trim()!=="" && amount>0){
+            totalExpense+=amount;
+            total.innerText=totalExpense
+        }
+        else {
+            alert("Invalid amount");
+        }
+    })
+
+    reset.addEventListener("click",function(event){
+        totalExpense=0;
+        total.innerHTML=totalExpense
+        console.log(totalExpense);
+    })
+
+  </script>
+
+</body>
+</html>

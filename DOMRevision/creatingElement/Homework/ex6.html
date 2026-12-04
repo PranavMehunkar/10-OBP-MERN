@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shopping Cart</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .product {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            margin-top: 10px;
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+
+        .remove-btn {
+            background: #dc2626;
+        }
+
+        #count {
+            font-weight: bold;
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>My Shopping Cart</h2>
+
+        <div class="input-area">
+            <input
+                type="text"
+                id="productInput"
+                placeholder="Enter product name"
+            >
+
+            <button id="addBtn">Add Product</button>
+        </div>
+
+        <p>Total Products: <span id="count">0</span></p>
+
+        <div id="cartList"></div>
+    </div>
+
+    <script>
+        let prod=document.getElementById("productInput")
+
+        let add=document.getElementById("addBtn")
+        add.addEventListener("click",function(event){
+            console.log(prod.value)
+
+            let name=document.getElementById("name")
+            let removeBtn=document.createElement("remove")
+            let list=document.getElementById("cartList")
+            prod.value=""
+            console.log(prod)
+        })
+
+        let product=document.createElement("div");
+        product.className="product"
+
+        let prodname=document.createElement("span");
+        prodname.textContent=prod;
+
+        let remove=document.createElement("remove");
+        remove.textContent="Remove";
+        remove.className="remove-btn"
+        product.appendChild(prodname)
+        product.appendChild(remove)
+
+        let list=document.getElementById("cartList")
+        list.appendChild(product)
+        console.log(list)
+
+        let totalprod=0
+        let count=document.getElementById("count")
+
+        remove.addEventListener("click",function(event){
+            totalprod--
+            count.textContent=totalprod
+            list.remove()
+        })
+
+        function updateCount(){
+            totalprod=list.children.length;
+            count.textContent=totalprod
+        }
+
+        updateCount()
+    </script>
+
+</body>
+</html>

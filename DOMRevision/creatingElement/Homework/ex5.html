@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Coupon Manager</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .coupon {
+            background: #dcfce7;
+            padding: 14px;
+            margin: 10px 0;
+            border: 1px dashed #16a34a;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            background: #dc2626;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Available Coupons</h2>
+
+        <div id="couponList">
+
+            <div class="coupon" id="welcome">WELCOME10
+                <button id="removeTimetable">Remove</button>
+             </div>
+
+            <div class="coupon">NEWUSER15
+                 <button id="removeTimetable">Remove</button>
+            </div>
+
+            <div class="coupon" id="summer">SUMMER20
+                <button id="removeTimetable">Remove</button>
+            </div>
+
+            <div class="coupon">FREESHIP
+                 <button id="removeTimetable">Remove</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let wel=document.getElementById("welcome")
+        wel.remove()
+        console.log(wel)
+
+        let par=document.getElementById("couponList")
+        let sum=document.getElementById("summer")
+        par.removeChild(sum)
+        console.log(par)
+
+        console.log(par.children.length)
+
+    </script>
+
+</body>
+</html>

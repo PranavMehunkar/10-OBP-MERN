@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dice Roller</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dice-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 350px;
+        }
+
+        h1 {
+            color: #1e293b;
+            margin-bottom: 25px;
+        }
+
+        #dice {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            background-color: #2563eb;
+            color: white;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 65px;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 13px 25px;
+            background-color: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #15803d;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dice-container">
+        <h1>Dice Roller</h1>
+
+        <div id="dice">?</div>
+
+        <button id="rollDice">Roll Dice</button>
+    </div>
+
+    <script>
+        let btn=document.getElementById("rollDice")
+
+        let dice=document.getElementById("dice");
+
+        btn.addEventListener('click',function(event){
+            let random=1+5*Math.random();
+            random=Math.floor(random)
+            console.log(random);
+            dice.innerHTML=random;
+        })
+    </script>
+
+</body>
+</html>

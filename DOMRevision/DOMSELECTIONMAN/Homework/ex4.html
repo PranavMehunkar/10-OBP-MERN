@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Product Information</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 30px;
+    }
+
+    .product {
+      padding: 20px;
+      width: 300px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+    }
+
+    img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="product" data-category="electronics">
+    <img
+      id="productImage"
+      src="https://placehold.co/300x180?text=Laptop"
+      alt="Gaming Laptop"
+    >
+
+    <h2 id="productName">Gaming Laptop</h2>
+
+    <p id="price" data-price="75000">Price: ₹75,000</p>
+  </div>
+
+  <script src="ex4.js"></script>
+
+</body>
+</html>

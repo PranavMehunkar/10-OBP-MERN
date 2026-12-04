@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Message Board</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .message {
+            background: #e0f2fe;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Batch Updates</h2>
+
+        <div id="messageBoard">
+
+            <p class="message">Welcome to our JavaScript course!</p>
+
+            <p class="message">Your weekly test is scheduled for Saturday.</p>
+
+        </div>
+    </div>
+
+    <script>
+        let para1=document.createElement("p1");
+        let para2=document.createElement("p2");
+
+        para1.textContent="New batch starts Monday!"
+        para2.textContent="Registration closes this Friday."
+
+        para1.className="message";
+        para2.className="message";
+
+        let par=document.getElementById("messageBoard");
+        par.prepend(para1)
+        par.append(para2)
+        console.log(para1)
+        console.log(para2);
+
+    </script>
+
+</body>
+</html>
