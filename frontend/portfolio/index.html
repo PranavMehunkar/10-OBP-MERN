@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Resume</title>
+
+  <style>
+
+    body {
+      margin: 0;
+      padding: 10px;
+      font-family: Arial, sans-serif;
+      color: #333;
+      background-color: #f4f4f4;
+    }
+
+
+    .resume {
+      display: flex;
+      gap: 40px;
+      background-color: white;
+      padding: 30px 20px;
+      min-height: 95vh;
+      flex-wrap:wrap;
+    }
+
+    .left {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .right {
+      flex: 1;
+      min-width: 0;
+      padding: 20px 10px;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 25px;
+      margin-bottom: 35px;
+    }
+
+    .profile-image {
+      width: 40%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .details p {
+      font-size: 17px;
+      line-height: 1.5;
+      margin: 0 0 18px;
+      overflow-wrap: anywhere;
+    }
+
+    .details strong {
+      color: #222;
+    }
+
+    .details span {
+      color: #555;
+    }
+
+    .skills h2 {
+      font-size: 30px;
+      margin-bottom: 22px;
+      color: #222;
+    }
+
+    .skill {
+      margin-bottom: 22px;
+    }
+
+    .skill-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .skill-name {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+
+
+    .percentage {
+      font-size: 15px;
+      font-weight: bold;
+      color: #555;
+      flex-shrink: 0;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 11px;
+      background-color: #d7e4f5;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: #0878ff;
+    }
+
+    .right h1 {
+      font-size: 42px;
+      color: #222;
+      margin: 0 0 12px;
+    }
+
+    .heading-underline {
+      width: 150px;
+      height: 4px;
+      background-color: #0878ff;
+      margin-bottom: 28px;
+    }
+
+    .right p {
+      font-size: 21px;
+      line-height: 1.6;
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+
+  <div class="resume">
+
+
+    <div class="left">
+
+
+      <div class="profile-header">
+
+        <img
+          src="MyPhot.jpeg"
+          alt="Profile picture"
+          class="profile-image"
+        >
+
+        <div class="details">
+
+          <p>
+            <strong>Name:</strong>
+            <span>Pranav Mehunkar</span>
+          </p>
+
+          <p>
+            <strong>Role:</strong>
+            <span>AI & Full Stack Developer</span>
+          </p>
+
+          <p>
+            <strong>Email:</strong>
+            <span>pranav@gmail.com</span>
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="skills">
+        <h2>Skills</h2>
+
+        <div class="skill">
+          <div class="skill-info">
+            <div class="skill-name">
+              <span>HTML</span>
+              <span>CSS </span>
+              <span>JS</span>
+            </div>
+            <span class="percentage">95%</span>
+          </div>
+
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 95%"></div>
+          </div>
+        </div>
+
+        <div class="skill">
+          <div class="skill-info">
+            <div class="skill-name">
+              <span>NODEJS</span>
+              <span>MONGODB</span>
+
+            </div>
+            <span class="percentage">90%</span>
+          </div>
+
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 90%"></div>
+          </div>
+        </div>
+
+        <div class="skill">
+          <div class="skill-info">
+            <div class="skill-name">
+              <span>C/C++</span>
+              <span>BATCH</span>
+              <span>PYTHON</span>
+
+            </div>
+            <span class="percentage">99%</span>
+          </div>
+
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 99%"></div>
+          </div>
+        </div>
+
+        <div class="skill">
+          <div class="skill-info">
+            <div class="skill-name">
+              <span>AWS</span>
+              <span>HADOOP</span>
+            </div>
+            <span class="percentage">75%</span>
+          </div>
+
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 75%"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <div class="right" >
+
+      <h1>About me</h1>
+
+      <div class="heading-underline"></div>
+
+      <p>
+        I am a motivated software developer who enjoys learning
+        new technologies and solving programming problems.
+        I like building useful applications and improving my skills.
+      </p>
+
+      <p>
+        I have an interest in web development, including HTML,
+        CSS, JavaScript and React. I aim to build reliable
+        applications and grow through practical projects.
+      </p>
+      
+
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+// h -> h1 -h6 // we can make headings of different size using this h1-h6 tags
+// p -> was for writting a paragraph
+// a -> anchor tag this was for adding link in our webpage
+// img -> this was for adding image in our webpage
+// b or strong -> for making text bold
+// em or i this was for making text italic
+// hr // this was for horizontal line
+// br // ending line and starting new line
+// ul // unordered list // this gives bullet points to the items
+// ol // ordered list // it gives numbering automatically
+// li // that gives us the items that should be kept inside the ul or ol

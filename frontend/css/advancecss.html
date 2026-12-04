@@ -1,0 +1,112 @@
+@media(min-width:200px){
+    .h1{
+        color:red
+    }
+}
+
+// applying css conditionally on the basis of viewport direction
+// min-width // min-height -> it only applies if your viewport direction value is minimum
+of whats assigned
+max-width/max-height // -> it only applies if your viewport respective direction is maximum of
+whats assigned
+
+clamp(min,prefered,maximum);
+
+width:clamp(200px,20vw,250px)
+
+// pseudo class: pseudo classes are the css classes that are predefined and they applies to the
+elements as state changes
+:hover{}
+:first-child
+:nth-child()
+
+
+Common Categories of Pseudo-Classes
+
+
+1. User Interaction & Links
+
+These respond dynamically to human behavior and browsing history.
+• :hover – Triggers when a cursor floats over an element.
+• :active - Triggers while an element is being clicked/held down.
+• :focus – Triggers when an element (like an input field) receives focus or keyboard navigation.
+• :link – Targets an unvisited hyperlink.
+• :visited – Targets a link the user has clicked before.
+Best Practice Rule: For styling links, write them in the LVHA-order (:link, :visited, :hover, :active) to ensure they don't override each other accidentally.
+
+2. Structural & Positional
+
+These target elements based on their exact arrangement or index in the HTML structure.
+• :first-child – Targets the first child element within its parent container.
+• :last-child – Targets the last child element.
+• :nth-child(n) – Uses numbers or formulas to find specific siblings (e.g., :nth-child(2) for the second child, or :nth-child(odd) / :nth-child(even) for alternating row patterns).
+• :only-child – Selects an element only if it is the sole child inside its parent.
+• :empty – Targets elements that have absolutely no content or child elements inside them.
+
+3. Form & Validation
+
+These track the interactive inputs and status parameters inside form structures.
+• :checked – Targets selected checkboxes or radio buttons.
+• :disabled – Styles input elements that are grayed out or unclickable.
+• :required – Targets input fields with a mandatory required attribute.
+• :valid / :invalid – Changes styles based on whether form data matches input criteria (e.g., standard email checking).
+
+4. Functional & Relational
+
+These accept parameters or selector arguments inside parentheses to evaluate advanced logic.
+• :not(selector) – Negates matching; styles everything except what is inside the parentheses.
+• :is(selector, ...) – Groups selectors together to write cleaner, more compact code block lines.
+• :where(selector, ...) – Functions identically to :is(), but forces the specificity weight to zero.
+• :has(selector) – A relational structural feature acting as a native "parent selector" by matching elements if their internal contents pass a criteria check.
+
+// Pseudo element
+
+:before
+:after{
+    content:'hehs'
+}
+
+// css transition property ->
+we can define transition in any css property so that is changes with time
+
+transition: background-color time(in sec, or in mili. sec.) transition-time-function (ease,
+linear,ease-in,ease-out,ease-in-out) delay (in sec, or mili.sec.)
+
+// make 5 boxes using div or 100px * 100px (box1 - box-5) with gap of 100px
+// put all of them in a horizontal axis
+// apply transition with hover use linear time function
+// border-radius change (use ease and delay 2s and duration 8s)
+// width changes from 100px to 400px in 5s delay of 2s
+// if your elements can not be accomodated in same horizontal line due to transition they should
+move to next line (use flex-wrap)
+
+// try to add pseudo element also using :: before
+transition: property1 time function1 delay1, property2 time2 function2 delay2
+
+// css
+
+@keyframs moveball {
+    from {
+        left:0px
+    }
+
+    to{
+        left:200px
+    }
+}
+
+@keyframs moveball {
+    0% {
+        transform: translateX(0px)
+    }
+
+    50%{
+        transform: translateX(300px)
+    }
+
+    100%{
+        transform: translateX(600px)
+    }
+}
+
+animation-name:moveball

@@ -1,0 +1,11 @@
+.custom-fixed-height {
+    height: 500px;
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+h1 {
+    background: radial-gradient(red,blue);
+    color: rgb(98, 16, 199) !important;
+}

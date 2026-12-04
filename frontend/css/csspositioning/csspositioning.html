@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .parent {
+            height: 80vh;
+            width: 80vw;
+            background-color: antiquewhite;
+            position: relative;
+            display: flex;
+        }
+
+        .child {
+            display: inline-block;
+            height: 200px;
+            width: 200px;
+            background-color: rgb(216, 17, 17);
+            margin-bottom: 2px;
+            position: absolute;
+        }
+
+        .c2 {
+            position: absolute;
+            top: 0px;
+            right: 0px;
+            background-color: blueviolet;
+        }
+
+        .c1 {
+            left: 700px;
+        }
+
+    </style>
+</head>
+<body>
+
+        <div class="child c1">
+            child1
+        </div>
+        <div class="child c2">
+            child2
+        </div>
+        <div class="child c2">
+            child3
+        </div>
+    
+</body>
+</html>
