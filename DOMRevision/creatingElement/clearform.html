@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Form</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 15px;
+            color: #15803d;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Feedback Form</h2>
+
+        <form id="feedbackForm">
+
+            <div class="field">
+                <label>Name</label>
+                <input type="text" id="name" placeholder="Your name">
+            </div>
+
+            <div class="field">
+                <label>Email</label>
+                <input type="email" id="email" placeholder="Your email">
+            </div>
+
+            <div class="field">
+                <label>Rating</label>
+
+                <select id="rating">
+                    <option value="">Select rating</option>
+                    <option value="Excellent">Excellent</option>
+                    <option value="Good">Good</option>
+                    <option value="Average">Average</option>
+                    <option value="Poor">Poor</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Feedback</label>
+                <textarea
+                    id="feedback"
+                    placeholder="Write your feedback"
+                ></textarea>
+            </div>
+
+            <button type="submit">Submit Feedback</button>
+
+        </form>
+
+        <p id="message"></p>
+    </div>
+
+    <script>
+        let form=document.getElementById('feedbackForm');
+
+        form.addEventListener('submit',function(event){
+        event.preventDefault();
+
+        let ni=document.getElementById('name');
+        let ei=document.getElementById('email');
+
+        let name=ni.value;
+        ni.value='';
+        let email=ei.value;
+        ei.value=''
+
+        console.log(name,email);
+
+        let dropDown=document.getElementById('rating');
+
+        let selectedCourse=dropDown.value;
+        console.log(selectedCourse);
+        dropDown.value='';
+
+        let feedback=document.getElementById("feedback");
+        feedback.value='';
+
+        let str=`Name of the user is ${name} Email of the user is ${email} Rating of the user is ${selectedCourse} Skills of the user is`;
+
+        let p=document.querySelector('#message');
+        p.textContent="Thank you for your feedback!";
+        console.log(p)
+       })
+
+    </script>
+
+</body>
+</html>

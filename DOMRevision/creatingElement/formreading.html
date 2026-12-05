@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        .option {
+            margin: 8px 0;
+        }
+
+        .option label {
+            display: inline;
+            font-weight: normal;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Student Information Form</h2>
+
+        <form id="studentForm">
+
+            <div class="field">
+                <label>Name</label>
+                <input type="text" id="name">
+            </div>
+
+            <div class="field">
+                <label>Email</label>
+                <input type="email" id="email">
+            </div>
+
+            <div class="field">
+                <label>Age</label>
+                <input type="number" id="age">
+            </div>
+
+            <div class="field">
+                <label>Gender</label>
+
+                <div class="option">
+                    <input type="radio" name="gender" value="Male">
+                    <label>Male</label>
+                </div>
+
+                <div class="option">
+                    <input type="radio" name="gender" value="Female">
+                    <label>Female</label>
+                </div>
+
+                <div class="option">
+                    <input type="radio" name="gender" value="Other">
+                    <label>Other</label>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Skills</label>
+
+                <div class="option">
+                    <input type="checkbox" name="skills" value="HTML">
+                    <label>HTML</label>
+                </div>
+
+                <div class="option">
+                    <input type="checkbox" name="skills" value="CSS">
+                    <label>CSS</label>
+                </div>
+
+                <div class="option">
+                    <input type="checkbox" name="skills" value="JavaScript">
+                    <label>JavaScript</label>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Course</label>
+
+                <select id="course">
+                    <option value="">Select a course</option>
+                    <option value="MERN">MERN Stack</option>
+                    <option value="Java">Java Development</option>
+                    <option value="Python">Python Development</option>
+                </select>
+            </div>
+
+            <button type="submit">Submit Information</button>
+
+        </form>
+
+        <div id="result">
+            <h3>Student Details</h3>
+            <p>Submitted information will appear here.</p>
+        </div>
+    </div>
+
+    <script>
+       let form=document.getElementById('studentForm');
+
+       form.addEventListener('submit',function(event){
+        event.preventDefault();
+
+        let ni=document.getElementById('name');
+        let ei=document.getElementById('email');
+        let ai=document.getElementById('age');
+
+        let name=ni.value;
+        ni.value='';
+        let email=ei.value;
+        ei.value='';
+        let age=ai.value;
+        ai.value='';
+
+        console.log(name,age,email);
+
+        let selectedG=document.querySelector('input[name="gender"]:checked');
+
+        let gender=selectedG.value;
+        console.log(gender);
+        selectedG.checked=false;
+
+        let selectedSkillArray=document.querySelectorAll('input[name="skills"]:checked');
+
+        let skillNameArry=[];
+
+        selectedSkillArray.forEach((e)=>{
+            skillNameArry.push(e.value);
+            e.checked=false;
+        })
+        console.log(skillNameArry);
+
+        let dropDown=document.getElementById('course');
+
+        let selectedCourse=dropDown.value;
+        console.log(selectedCourse);
+        dropDown.value='';
+
+        let str=`Name of the user is ${name} Email of the user is ${email} Age of the user is ${age} Gender of the user is ${gender} Course of the user is ${selectedCourse} Skills of the user is`;
+
+        for(let i=0;i<skillNameArry.length;i++)
+        {
+            str=str+`${skillNameArry[i]}`;
+            if(i!=skillNameArry.length-1){
+                str=str+","
+            }
+        }
+        console.log(str);
+
+        let p=document.querySelector('#result p');
+        p.textContent=str;
+       })
+
+
+    </script>
+
+</body>
+</html>

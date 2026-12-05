@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        .option {
+            margin: 8px 0;
+        }
+
+        .option label {
+            display: inline;
+            font-weight: normal;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Job Application Form</h2>
+
+        <form id="applicationForm">
+
+            <div class="field">
+                <label>Full Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your full name"
+                >
+            </div>
+
+            <div class="field">
+                <label>Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                >
+            </div>
+
+            <div class="field">
+                <label>Age</label>
+                <input
+                    type="number"
+                    id="age"
+                    placeholder="Enter your age"
+                >
+            </div>
+
+            <div class="field">
+                <label>Select Your Skills</label>
+
+                <div class="option">
+                    <input type="checkbox" name="skills" value="HTML">
+                    <label>HTML</label>
+                </div>
+
+                <div class="option">
+                    <input type="checkbox" name="skills" value="CSS">
+                    <label>CSS</label>
+                </div>
+
+                <div class="option">
+                    <input type="checkbox" name="skills" value="JavaScript">
+                    <label>JavaScript</label>
+                </div>
+
+                <div class="option">
+                    <input type="checkbox" name="skills" value="React">
+                    <label>React</label>
+                </div>
+            </div>
+
+            <button type="submit">Submit Application</button>
+
+        </form>
+
+        <div id="message"></div>
+    </div>
+
+    <script>
+        let form=document.getElementById('applicationForm');
+
+        form.addEventListener('submit',function(event){
+        event.preventDefault();
+
+        let ni=document.getElementById('name');
+        let ei=document.getElementById('email');
+        let ai=document.getElementById('age');
+
+        let message=document.getElementById('message');
+        
+        let name=ni.value;
+        if(!name.trim()){
+            message.textContent="Please enter valid name";
+            return;
+        }
+    
+        let email=ei.value;
+         if(!email.trim()){
+            message.textContent="Please enter a valid email";
+            return;
+        }
+        
+        let age=ai.value;
+        age=Number(age);
+        console.log(age);
+        if(age<18 || age>60){
+            message.textContent="Please enter a valid age" ;
+            return;
+        }
+       
+        console.log(name,age,email);
+
+        let selectedSkillArray=document.querySelectorAll('input[name="skills"]:checked');
+
+        let skillNameArry=[];
+
+        selectedSkillArray.forEach((e)=>{
+            skillNameArry.push(e.value);
+            e.checked=false;
+        })
+        if(skillNameArry.length<1){
+            message.textContent="Please select atleast one skill";
+            return;
+        }
+        console.log(skillNameArry);
+
+        message.textContent="Application submitted successfully!"
+        })
+    </script>
+
+</body>
+</html>
