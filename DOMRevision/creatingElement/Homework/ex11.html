@@ -1,0 +1,502 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>College Event Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+        }
+
+        h2 {
+            color: #1e293b;
+        }
+
+        .announcement {
+            background: #fef3c7;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+
+        .event {
+            background: #e0f2fe;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .featured {
+            background: #ede9fe;
+            border-left: 5px solid #7c3aed;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        .option {
+            margin: 8px 0;
+        }
+
+        .option label {
+            display: inline;
+            font-weight: normal;
+        }
+
+        button {
+            padding: 10px 16px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .remove-btn {
+            background: #dc2626;
+        }
+
+        .registration-card {
+            background: #dcfce7;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 8px;
+            border-left: 5px solid #16a34a;
+        }
+
+        #message {
+            margin: 15px 0;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        #count {
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        #eventList {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>College Event Dashboard</h1>
+
+        <!-- Announcements -->
+
+        <div class="section">
+
+            <h2>Announcements</h2>
+
+            <div id="announcementBoard">
+
+                <p class="announcement">
+                    Welcome to the College Event Portal!
+                </p>
+
+                <p class="announcement">
+                    Registrations are now open.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Events -->
+
+        <div class="section">
+
+            <h2>Upcoming Events</h2>
+
+            <div id="eventList">
+
+                <div class="event">
+                    <span>Hackathon</span>
+                </div>
+
+                <div class="event" id="codingCompetition">
+                    <span>Coding Competition</span>
+                </div>
+
+                <div class="event">
+                    <span>Sports Day</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Registration Form -->
+
+        <div class="section">
+
+            <h2>Student Registration</h2>
+
+            <form id="registrationForm">
+
+                <div class="field">
+                    <label>Student Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                    >
+                </div>
+
+                <div class="field">
+                    <label>Email</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                    >
+                </div>
+
+                <div class="field">
+                    <label>Age</label>
+
+                    <input
+                        type="number"
+                        id="age"
+                        placeholder="Enter your age"
+                    >
+                </div>
+
+                <div class="field">
+                    <label>Select Event</label>
+
+                    <select id="event">
+                        <option value="">Choose an event</option>
+                        <option value="Hackathon">Hackathon</option>
+                        <option value="Coding Competition">
+                            Coding Competition
+                        </option>
+                        <option value="Sports Day">Sports Day</option>
+                        <option value="Annual Tech Fest">
+                            Annual Tech Fest
+                        </option>
+                    </select>
+                </div>
+
+                <div class="field">
+
+                    <label>Participation Mode</label>
+
+                    <div class="option">
+                        <input
+                            type="radio"
+                            name="mode"
+                            value="Individual"
+                        >
+                        <label>Individual</label>
+                    </div>
+
+                    <div class="option">
+                        <input
+                            type="radio"
+                            name="mode"
+                            value="Team"
+                        >
+                        <label>Team</label>
+                    </div>
+
+                </div>
+
+                <div class="field">
+
+                    <label>Your Skills</label>
+
+                    <div class="option">
+                        <input
+                            type="checkbox"
+                            name="skills"
+                            value="JavaScript"
+                        >
+                        <label>JavaScript</label>
+                    </div>
+
+                    <div class="option">
+                        <input
+                            type="checkbox"
+                            name="skills"
+                            value="Python"
+                        >
+                        <label>Python</label>
+                    </div>
+
+                    <div class="option">
+                        <input
+                            type="checkbox"
+                            name="skills"
+                            value="Java"
+                        >
+                        <label>Java</label>
+                    </div>
+
+                </div>
+
+                <button type="submit">
+                    Register Student
+                </button>
+
+            </form>
+
+            <div id="message"></div>
+
+        </div>
+
+
+        <!-- Registrations -->
+
+        <div class="section">
+
+            <h2>Registered Students</h2>
+
+            <p>
+                Total Registrations:
+                <span id="count">0</span>
+            </p>
+
+            <button id="removeOldestBtn">
+                Remove Oldest Registration
+            </button>
+
+            <div id="registrationList"></div>
+
+        </div>
+
+    </div>
+
+    <script>
+        // Part A
+        let announcementBoard=document.getElementById("announcementBoard");
+
+        function createEvent(eventName,eventDate){
+            let event=document.createElement("div");
+
+            let details = document.createElement("span");
+            details.textContent = eventName + " - " + eventDate;
+
+            let remove=document.createElement("button");
+            remove.textContent="Remove"
+            remove.className="remove-btn";
+
+            remove.addEventListener("click",function(){
+                event.remove();
+            });
+
+            event.append(details,remove);
+            eventList.append(event);
+        }
+
+        let eventList=document.getElementById("eventList")
+    
+        let impAnn = document.createElement("p");
+        impAnn.className = "announcement";
+        impAnn.textContent = "Important announcement!";
+        announcementBoard.prepend(impAnn);
+
+        let norAnn = document.createElement("p");
+        norAnn.className = "announcement";
+        norAnn.textContent = "Stay tuned for more events!";
+        announcementBoard.append(norAnn);
+
+        let codComp=document.getElementById("codingCompetition");
+
+        let specialEvent=document.createElement("div");
+        specialEvent.className="event featured";
+
+        let annTech=document.createElement("annTech");
+        annTech.className="event";
+        annTech.textContent="Annual Tech Fest"
+        
+        let specialRemove = document.createElement("button");
+        specialRemove.textContent = "Remove";
+        specialRemove.className = "remove-btn";
+
+        specialRemove.addEventListener("click",function(){
+            specialEvent.remove();
+        });
+
+        specialEvent.append(annTech,specialRemove)
+
+        eventList.insertBefore(specialEvent,codComp);
+        console.log(eventList)
+
+        // Part B
+        let form=document.getElementById('registrationForm');
+        let registrationList=document.getElementById("registrationList");
+        let count=document.getElementById("count");
+
+        let totalRegistrations=0;
+
+        form.addEventListener('submit',function(event){
+            event.preventDefault();
+
+            let ni=document.getElementById('name');
+
+            let message=document.getElementById("message");
+            message.textContent = "";
+            message.className="";
+
+            let name = ni.value.trim();
+            if (name === "" || !/^[a-zA-Z ]+$/.test(name)) {
+                message.textContent = "Please enter a valid name";
+                message.className = "error";
+                return;
+            }
+
+            let ei=document.getElementById('email');
+            let email=ei.value;
+            if(!email.trim()){
+                message.textContent="Please enter a valid email";
+                message.className = "error";
+                return;
+            }
+
+            let ai=document.getElementById('age');
+            let age=ai.value;
+            age=Number(age)
+            if(age<18){
+                message.textContent="Please enter a valid age";
+                message.className = "error";
+                return;
+            }
+
+            console.log(name,ei,ai)
+
+            let dropdown=document.getElementById("event").value;
+            if(dropdown===""){
+                message.textContent="Please select the role";
+                message.className = "error";
+                return;
+            }
+
+            let mode=document.querySelector('input[name="mode"]:checked').value;
+            if(!mode){
+                message.textContent="Please select participation mode";
+                message.className = "error";
+                return;
+            }
+
+            let check=document.querySelectorAll('input[name="skills"]:checked');
+            let skillNameArray=[];
+
+            check.forEach((e)=>{
+                skillNameArray.push(e.value);
+                e.checked=false
+            })
+            if(skillNameArray<1){
+                message.textContent="Please select atleast one skill";
+                message.className = "error";
+                return;
+            }
+
+            message.textContent="Application submitted successfully!"
+            message.className="success";
+
+            let str=`Name of the student is ${name} Email of the student is ${email} Age of the student is ${age} Selected event is ${dropdown} Participation mode is ${mode} Skills of the user is `;
+
+            for(let i=0;i<skillNameArray.length;i++)
+            {
+                str=str+`${skillNameArray[i]}`;
+                if(i!=skillNameArray.length-1){
+                    str=str+","
+                }
+            }
+            console.log(str);
+
+            let card = document.createElement("div");
+            card.className = "registration-card";
+            card.textContent = str;
+
+            registrationList.append(card);
+
+            totalRegistrations++;
+            count.textContent=totalRegistrations;
+            console.log(count)
+
+            form.reset();
+        })
+
+        //Part C
+        let removeOldReg=document.getElementById("removeOldestBtn");
+        removeOldReg.addEventListener("click",function(event){
+            if(registrationList.firstElementChild){
+                registrationList.removeChild(
+                    registrationList.firstElementChild
+                );
+            
+                totalRegistrations--;
+                count.textContent=totalRegistrations;
+            } else {
+                message.textContent="No registrations available to remove";
+                message.className="error";
+            }
+            
+        })
+    </script>
+
+</body>
+</html>

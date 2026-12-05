@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>College Complaint Portal</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+        }
+
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .option {
+            margin: 8px 0;
+        }
+
+        .option label {
+            display: inline;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+        }
+
+        .complaint-card {
+            background: #fef3c7;
+            padding: 15px;
+            margin-top: 12px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>College Complaint Portal</h2>
+
+        <form id="complaintForm">
+
+            <div class="field">
+                <label>Student Name</label>
+                <input type="text" id="name">
+            </div>
+
+            <div class="field">
+                <label>Roll Number</label>
+                <input type="text" id="roll">
+            </div>
+
+            <div class="field">
+                <label>Complaint Category</label>
+
+                <select id="category">
+                    <option value="">Select Category</option>
+                    <option value="Infrastructure">Infrastructure</option>
+                    <option value="Library">Library</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Academics">Academics</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Complaint Description</label>
+                <textarea id="description"></textarea>
+            </div>
+
+            <div class="field">
+                <label>Urgency</label>
+
+                <div class="option">
+                    <input type="radio" name="urgency" value="Normal">
+                    <label>Normal</label>
+                </div>
+
+                <div class="option">
+                    <input type="radio" name="urgency" value="Urgent">
+                    <label>Urgent</label>
+                </div>
+            </div>
+
+            <button type="submit">Submit Complaint</button>
+
+        </form>
+
+        <h3>Submitted Complaints</h3>
+
+        <div id="complaintContainer"></div>
+    </div>
+
+    <script>
+        let form=document.getElementById("complaintForm");
+
+        form.addEventListener("submit",function(event){
+            event.preventDefault();
+
+            let name=document.getElementById("name").value
+            name.value='';
+            console.log(name);
+            let rollno=document.getElementById("roll").value
+            rollno.value='';
+            console.log(rollno);
+    
+            let dropdown=document.getElementById("category").value;
+            console.log(dropdown);
+            dropdown.value='';
+
+            let descrip=document.getElementById("description").value;
+            console.log(descrip)
+            descrip.value='';
+
+            let btn=document.querySelector('input[name="urgency"]:checked').value;
+            console.log(btn)
+            btn.value='';
+
+            let str=`Name of the student is ${name} Roll No of student is ${rollno} Complaint category of student is ${dropdown} Complaint description is ${descrip} Urgency is ${btn}`;
+
+            let con=document.getElementById("complaintContainer");
+            con.innerHTML+=str
+            console.log(con);
+
+            form.reset()
+        })
+
+    </script>
+
+</body>
+</html>

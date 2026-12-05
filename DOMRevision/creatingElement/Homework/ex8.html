@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Course Enrollment</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        .option {
+            margin: 8px 0;
+        }
+
+        .option label {
+            display: inline;
+            font-weight: normal;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .student-card {
+            background: #eff6ff;
+            border-left: 5px solid #2563eb;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Course Enrollment</h2>
+
+        <form id="enrollmentForm">
+
+            <div class="field">
+                <label>Student Name</label>
+                <input type="text" id="name">
+            </div>
+
+            <div class="field">
+                <label>Email</label>
+                <input type="email" id="email">
+            </div>
+
+            <div class="field">
+                <label>Age</label>
+                <input type="number" id="age">
+            </div>
+
+            <div class="field">
+                <label>Learning Mode</label>
+
+                <div class="option">
+                    <input type="radio" name="mode" value="Online">
+                    <label>Online</label>
+                </div>
+
+                <div class="option">
+                    <input type="radio" name="mode" value="Offline">
+                    <label>Offline</label>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Skills</label>
+
+                <div class="option">
+                    <input type="checkbox" name="skills" value="HTML">
+                    <label>HTML</label>
+                </div>
+
+                <div class="option">
+                    <input type="checkbox" name="skills" value="CSS">
+                    <label>CSS</label>
+                </div>
+
+                <div class="option">
+                    <input type="checkbox" name="skills" value="JavaScript">
+                    <label>JavaScript</label>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Choose Course</label>
+
+                <select id="course">
+                    <option value="">Select Course</option>
+                    <option value="MERN">MERN Stack</option>
+                    <option value="Java">Java Development</option>
+                    <option value="Python">Python Development</option>
+                </select>
+            </div>
+
+            <button type="submit">Enroll Student</button>
+
+        </form>
+
+        <h3>Enrolled Students</h3>
+
+        <div id="studentContainer"></div>
+    </div>
+
+    <script>
+        let form=document.getElementById("enrollmentForm");
+
+        form.addEventListener("submit",function(event){
+            event.preventDefault();
+
+            let name=document.getElementById("name").value
+            console.log(name);
+            let email=document.getElementById("email").value
+            console.log(email);
+            let age=document.getElementById("age").value
+            console.log(age)
+
+            let btn=document.querySelector('input[name="learningmode"]:checked');
+            let mode = btn ? btn.value : "Not selected";
+            console.log(btn)
+
+            let check=document.querySelectorAll('input[name="skills"]:checked');
+            console.log(check)
+
+            let skillNameArray=[];
+
+            check.forEach((e)=>{
+                skillNameArray.push(e.value)
+                e.checked=false
+            })
+            console.log(skillNameArray)
+
+            let dropdown=document.getElementById("course").value;
+            console.log(dropdown);
+
+            let str=`Name of the student is ${name} Email of student is ${email} age of student is ${age} Learning mode is ${btn} Course of the student is ${dropdown} Skills of the student is `;
+
+            for(i=0;i<skillNameArray.length;i++){
+                str=str+`${skillNameArray[i]}`;
+                if(i!=skillNameArray.length-1){
+                    str=str+","
+                }
+            }
+            console.log(str)
+
+            let con=document.getElementById("studentContainer");
+            con.innerHTML+=str
+            console.log(con);
+        })
+
+
+    </script>
+
+</body>
+</html>
