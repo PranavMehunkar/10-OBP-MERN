@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Comment Inspector</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background: #f1f5f9;
+        }
+
+        .comment-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .comment {
+            padding: 12px;
+            background: #e2e8f0;
+            margin: 10px 0;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 10px 5px 10px 0;
+            cursor: pointer;
+        }
+
+        #output {
+            background: #dbeafe;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Blog Comments</h1>
+
+    <div class="comment-box" id="comments">
+
+        <h2>Comments</h2>
+
+        <div class="comment">
+            <p>Great article!</p>
+        </div>
+
+        <div class="comment">
+            <p>Very informative.</p>
+        </div>
+
+        <div class="comment">
+            <p>Thanks for sharing!</p>
+        </div>
+
+    </div>
+
+    <button id="show-children">Show Children</button>
+    <button id="show-nodes">Show Child Nodes</button>
+
+    <div id="output">Inspection results will appear here.</div>
+
+    <script>
+        let commentBox=document.querySelectorAll(".comment");
+
+        commentBox.forEach(function(element){
+            element.addEventListener("click",function(event){
+                let comm=element.comment;
+                console.log(element.textContent);
+            })
+            
+        })
+
+        let showchild=document.getElementById("show-children");
+        let result=document.getElementById("output");
+
+        showchild.addEventListener("click",function(event){
+            let totComm=document.querySelector("#comments");
+            console.log('Total No. of children',comments.children.length);
+            result.innerHTML=`Total No. of children are ${comments.children.length}`;
+            console.log(result);
+        })
+
+        let childNodes=document.getElementById("show-nodes");
+
+        childNodes.addEventListener("click",function(event){
+            console.log('Total No. of child nodes',comments.childNodes.length);
+            result.innerHTML=`Total No. of child nodes is ${comments.childNodes.length}`;
+            console.log(result);
+        })
+    </script>
+</body>
+</html>

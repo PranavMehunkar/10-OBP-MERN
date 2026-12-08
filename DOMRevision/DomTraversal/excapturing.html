@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Propagation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .outer {
+            background: #dbeafe;
+            padding: 30px;
+            border: 2px solid blue;
+        }
+
+        .middle {
+            background: #dcfce7;
+            padding: 30px;
+            border: 2px solid green;
+        }
+
+        .inner {
+            background: #fef3c7;
+            padding: 30px;
+            border: 2px solid orange;
+            cursor: pointer;
+        }
+
+        #output {
+            background: #e2e8f0;
+            padding: 20px;
+            margin-top: 20px;
+            white-space: pre-wrap;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Event Propagation Demo</h1>
+
+    <div id="outer" class="outer">
+        Outer Menu
+
+        <div id="middle" class="middle">
+            Middle Menu
+
+            <div id="inner" class="inner">
+                Inner Menu - Click Here
+            </div>
+
+        </div>
+    </div>
+
+    <button id="clear">Clear Output</button>
+
+    <div id="output">
+        Event execution order will appear here.
+    </div>
+
+    <script>
+        let outer=document.getElementById('outer');
+        let middle=document.getElementById('middle');
+        let inner=document.getElementById('inner');
+
+        outer.addEventListener('click',function(event){
+            console.log('outer');
+        },true);
+        outer.addEventListener('click',function(event){
+            console.log('outer');
+            console.log(event.currentTarget);
+        });
+
+        middle.addEventListener('click',function(event){
+            console.log('middle');
+        });
+
+        inner.addEventListener('click',function(event){
+            console.log('inner');
+        });
+    </script>
+
+</body>
+</html>

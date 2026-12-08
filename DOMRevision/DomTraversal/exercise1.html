@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Category Inspector</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background: #f1f5f9;
+        }
+
+        .category {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        .product {
+            background: #e2e8f0;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+
+        .product-name {
+            cursor: pointer;
+            color: #2563eb;
+        }
+
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        #output {
+            background: #dcfce7;
+            padding: 20px;
+            margin-top: 20px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Online Store</h1>
+
+    <div id="categories">
+
+        <div class="category">
+            <h2>Electronics</h2>
+
+            <div class="product">
+                <h3 class="product-name">Wireless Headphones</h3>
+                <p>Price: ₹2,499</p>
+            </div>
+
+            <div class="product">
+                <h3 class="product-name">Smart Watch</h3>
+                <p>Price: ₹3,999</p>
+            </div>
+        </div>
+
+        <div class="category">
+            <h2>Fashion</h2>
+
+            <div class="product">
+                <h3 class="product-name">Nike Air Max</h3>
+                <p>Price: ₹8,999</p>
+            </div>
+
+            <div class="product">
+                <h3 class="product-name">Denim Jacket</h3>
+                <p>Price: ₹2,499</p>
+            </div>
+        </div>
+
+        <div class="category">
+            <h2>Accessories</h2>
+
+            <div class="product">
+                <h3 class="product-name">Leather Wallet</h3>
+                <p>Price: ₹999</p>
+            </div>
+        </div>
+
+    </div>
+
+    <button id="inspect">Inspect Categories</button>
+
+    <div id="output">
+        Results will appear here.
+    </div>
+
+    <script>
+        let allProductName=document.getElementsByClassName("product-name");
+        console.log(allProductName);
+
+        allProductName.forEach(element =>{
+            element.addEventListener("click",function(event){
+                let parElement=element.parentElement;
+                let categoryElement=element.closest('.category');
+
+                console.log(element.textContent);
+                console.log(categoryElement.children[0].textContent);
+            })
+
+            let btn=document.getElementById("inspect");
+
+            btn.addEventListener("click",function(event){
+                let categories=document.querySelector("#categories");
+
+                console.log('HTML ELEMENTS',categories.children.length);
+                console.log('NOdes',categories.childNodes.length);
+            })
+        })
+    </script>
+
+</body>
+</html>

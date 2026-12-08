@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart Navigator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background: #f1f5f9;
+        }
+
+        #products {
+            max-width: 500px;
+        }
+
+        .product {
+            background: white;
+            padding: 18px;
+            margin: 12px 0;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+        }
+
+        .active {
+            border-color: #2563eb;
+            background: #dbeafe;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            background: #dcfce7;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Your Shopping Cart</h1>
+
+    <div id="products">
+
+        <div class="product active">
+            <h3>Nike Air Max</h3>
+            <p>Price: ₹8,999</p>
+            <button class="previous">Previous</button>
+            <button class="next">Next</button>
+        </div>
+
+        <div class="product">
+            <h3>Adidas Ultraboost</h3>
+            <p>Price: ₹11,999</p>
+            <button class="previous">Previous</button>
+            <button class="next">Next</button>
+        </div>
+
+        <div class="product">
+            <h3>Puma RS-X</h3>
+            <p>Price: ₹6,499</p>
+            <button class="previous">Previous</button>
+            <button class="next">Next</button>
+        </div>
+
+        <div class="product">
+            <h3>New Balance 574</h3>
+            <p>Price: ₹9,499</p>
+            <button class="previous">Previous</button>
+            <button class="next">Next</button>
+        </div>
+
+    </div>
+
+    <div id="result">Currently selected: Nike Air Max</div>
+
+    <script>
+        let products=document.getElementById('products');
+        console.log(products)
+
+        let previous=document.querySelectorAll(".previous");
+        previous.forEach(function(element){
+            element.addEventListener("click",function(){
+                let currentProd=element.parentElement
+                let preElement=currentProd.previousElementSibling;
+                if(preElement!==null){
+                    preElement.classList.add('active')
+                    currentProd.classList.remove('active')
+                    console.log(preElement)
+                    let prodName=preElement.querySelector("h3").textContent;
+                    console.log(prodName)
+                }
+            })
+        })
+
+        let next=document.querySelectorAll(".next");
+        next.forEach(function(element){
+            element.addEventListener("click",function(){   
+                let currentProd=element.parentElement
+                let nextElement=currentProd.nextElementSibling;
+                if(nextElement!==null){
+                    nextElement.classList.add('active')
+                    currentProd.classList.remove('active')
+                    console.log(nextElement);
+                    let prodName=nextElement.querySelector("h3").textContent;
+                    console.log(prodName)
+                }
+                
+            })
+        })
+    </script>
+</body>
+</html>

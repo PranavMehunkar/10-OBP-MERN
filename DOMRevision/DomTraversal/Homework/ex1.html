@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Information</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .department {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        .employee {
+            background: #e2e8f0;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+
+        .employee-name {
+            cursor: pointer;
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        #result {
+            background: #dbeafe;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Company Employees</h1>
+
+    <div class="department">
+        <h2>Engineering Department</h2>
+
+        <div class="employee">
+            <p class="employee-name">Rahul Sharma</p>
+            <p>Position: Frontend Developer</p>
+        </div>
+
+        <div class="employee">
+            <p class="employee-name">Priya Verma</p>
+            <p>Position: Backend Developer</p>
+        </div>
+    </div>
+
+    <div class="department">
+        <h2>Marketing Department</h2>
+
+        <div class="employee">
+            <p class="employee-name">Aman Gupta</p>
+            <p>Position: Marketing Executive</p>
+        </div>
+
+        <div class="employee">
+            <p class="employee-name">Sneha Patel</p>
+            <p>Position: Content Strategist</p>
+        </div>
+    </div>
+
+    <div id="result">
+        Click an employee name to see their department.
+    </div>
+
+    <script>
+        let allEmployees=document.querySelectorAll(".employee-name");
+        let result=document.getElementById("result");
+
+        allEmployees.forEach(function(element){
+            element.addEventListener('click',function(event){
+                let parElement=element.parentElement;
+                console.log(parElement);
+
+                let depCon=parElement.parentElement;
+                console.log(depCon);
+
+                let depName=depCon.children[0].textContent;
+
+                result.innerHTML=`Name of the department is ${depName}`;
+                console.log(result);
+            })
+        })
+    </script>
+</body>
+</html>

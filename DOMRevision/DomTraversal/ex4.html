@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Card Inspector</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .products {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .product-card {
+            background: #f1f5f9;
+            padding: 20px;
+            width: 220px;
+            border-radius: 10px;
+        }
+
+        .product-image {
+            height: 120px;
+            background: #cbd5e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        #output {
+            background: #dbeafe;
+            padding: 20px;
+            margin-top: 25px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Our Products</h1>
+
+    <div class="products">
+
+        <div class="product-card">
+            <div class="product-image">
+                Product Image 1
+            </div>
+
+            <h2>Nike Shoes</h2>
+            <p>Comfortable running shoes.</p>
+            <button>View Product</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                Product Image 2
+            </div>
+
+            <h2>Smart Watch</h2>
+            <p>Track your daily activities.</p>
+            <button>View Product</button>
+        </div>
+
+    </div>
+
+    <div id="output">
+        Click anywhere inside a product card.
+    </div>
+
+    <script>
+        let cards = document.querySelectorAll(".product-card");
+        let output = document.getElementById("output");
+
+        cards.forEach(function(card) {
+
+            card.addEventListener("click", function(event) {
+                const clickedElement = event.target;
+                const currentElement = event.currentTarget;
+
+                let productName = card.querySelector("h2").textContent;
+                console.log(productName);
+
+                output.innerHTML = `
+                    <h3>Product Card Information</h3>
+                    Clicked Element (event.target): ${clickedElement.tagName}
+                    <br>
+                    Listener Element (event.currentTarget): ${currentElement.tagName}
+                    <br>
+                    Product Name: ${productName}
+                    `;
+                console.log(output);
+            })
+        })
+    </script>
+
+</body>
+</html>

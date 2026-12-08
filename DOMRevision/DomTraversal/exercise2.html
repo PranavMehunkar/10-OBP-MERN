@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Playlist Navigator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background: #f8fafc;
+        }
+
+        #playlist {
+            max-width: 450px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .song {
+            padding: 15px;
+            background: #e2e8f0;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+
+        .active {
+            background: #bbf7d0;
+            border: 2px solid #16a34a;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 10px 5px 10px 0;
+            cursor: pointer;
+        }
+
+        #output {
+            background: #dbeafe;
+            padding: 15px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>My Playlist</h1>
+
+    <div id="playlist">
+
+        <div class="song">
+            <h3>Perfect</h3>
+            <p>Ed Sheeran</p>
+        </div>
+
+        <div class="song">
+            <h3>Believer</h3>
+            <p>Imagine Dragons</p>
+        </div>
+
+        <div class="song">
+            <h3>Memories</h3>
+            <p>Maroon 5</p>
+        </div>
+
+        <div class="song">
+            <h3>Counting Stars</h3>
+            <p>OneRepublic</p>
+        </div>
+
+        <div class="song">
+            <h3>Shape of You</h3>
+            <p>Ed Sheeran</p>
+        </div>
+
+    </div>
+
+    <button id="first">First Song</button>
+    <button id="previous">Previous</button>
+    <button id="next">Next</button>
+    <button id="last">Last Song</button>
+
+    <div id="output">
+        Currently playing: Perfect
+    </div>
+
+    <script>
+        let categories=document.getElementById('playlist');
+        let selected=categories.nextElement;
+        let fSong=document.getElementById('first');
+
+        function deselectPrevious()
+        {
+            if(selected)
+        {
+            selected.classList.remove('active');
+        }
+        }
+
+        fSong.addEventListener('click',function(event){
+            deselectPrevious();
+            categories.firstElementChild.classList.add('active');
+            selected=categories.firstElementChild;
+        })
+
+        let sSong=document.getElementById('last');
+        sSong.addEventListener('click',function(event){
+            deselectPrevious();
+            categories.lastElementChild.classList.add('active');
+            selected=categories.lastElementChild;
+        })
+
+        let nbtn=document.getElementById('next');
+        let pbtn=document.getElementById('previous');
+
+        nbtn.addEventListener('click',function(event){
+            let nextElement=selected.nextElementSibling;
+            if(nextElement)
+            {
+                deselectPrevious();
+                nextElement.classList.add('active');
+                selected=nextElement;
+            }
+
+        })
+
+        pbtn.addEventListener('click',function(event){
+            let previousElement=selected.previousElementSibling;
+            if(previousElement)
+            {
+                deselectPrevious();
+                previousElement.classList.add('active');
+                selected=previousElement;
+            }
+
+        })
+    </script>
+
+</body>
+</html>

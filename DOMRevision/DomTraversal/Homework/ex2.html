@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Categories</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background: #f8fafc;
+        }
+
+        .category {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        .product {
+            background: #f1f5f9;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 8px 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #dcfce7;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Online Store</h1>
+
+    <div class="category">
+        <h2>Electronics</h2>
+
+        <div class="product">
+            <h3>Wireless Headphones</h3>
+            <button class="view-category">View Category</button>
+        </div>
+
+        <div class="product">
+            <h3>Smart Watch</h3>
+            <button class="view-category">View Category</button>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2>Fashion</h2>
+
+        <div class="product">
+            <h3>Running Shoes</h3>
+            <button class="view-category">View Category</button>
+        </div>
+
+        <div class="product">
+            <h3>Denim Jacket</h3>
+            <button class="view-category">View Category</button>
+        </div>
+    </div>
+
+    <div id="result">Category will appear here.</div>
+
+    <script>
+        let allProducts=document.querySelectorAll(".view-category");
+        let result=document.getElementById("result");
+
+        allProducts.forEach(function(element){
+            element.addEventListener('click',function(event){
+                let catElement=element.closest(".category");
+                console.log(catElement);
+
+                let catName=catElement.children[0].textContent;
+
+                result.innerHTML=`Category of product is ${catName}`;
+                console.log(result);
+            })
+        })
+    </script>
+</body>
+</html>

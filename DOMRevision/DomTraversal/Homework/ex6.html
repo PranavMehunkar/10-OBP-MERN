@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Propagation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background: #f8fafc;
+        }
+
+        .outer {
+            background: #dbeafe;
+            padding: 30px;
+            border: 2px solid #2563eb;
+        }
+
+        .middle {
+            background: #dcfce7;
+            padding: 30px;
+            border: 2px solid #16a34a;
+        }
+
+        .inner {
+            background: #fef3c7;
+            padding: 30px;
+            border: 2px solid #d97706;
+            cursor: pointer;
+        }
+
+        #output {
+            background: #e2e8f0;
+            padding: 20px;
+            margin-top: 20px;
+            min-height: 100px;
+            white-space: pre-wrap;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Event Propagation Demo</h1>
+
+    <div class="outer" id="outer">
+        Outer Menu
+
+        <div class="middle" id="middle">
+            Middle Menu
+
+            <div class="inner" id="inner">
+                Click Inside Menu
+            </div>
+
+        </div>
+    </div>
+
+    <button id="clear">Clear Output</button>
+
+    <div id="output">Event execution order will appear here.</div>
+
+    <script>
+        let outer=document.getElementById("outer");
+        let middle=document.getElementById("middle");
+        let inner=document.getElementById("inner");
+        let output=document.getElementById("output");
+        let btn=document.getElementById("clear");
+
+        outer.addEventListener("click",function(event){
+            console.log(outer);
+            output.textContent=outer.textContent;
+            console.log(output);
+        })
+
+        middle.addEventListener("click",function(event){
+            console.log(middle);
+            output.textContent=middle.textContent;
+            console.log(output);
+        })
+
+        inner.addEventListener("click",function(event){
+            console.log(inner);
+            output.textContent=inner.textContent;
+            console.log(output);
+        })
+
+        outer.addEventListener("click",function(event){
+            console.log(outer);
+            output.textContent=outer.textContent;
+            console.log(output);
+        },true)
+
+        middle.addEventListener("click",function(event){
+            console.log(middle);
+            output.textContent=middle.textContent;
+            console.log(output);
+        },true)
+
+        inner.addEventListener("click",function(event){
+            console.log(inner);
+            output.textContent=inner.textContent;
+            console.log(output);
+        },true)
+
+        btn.addEventListener("click",function(evnet){
+            output.textContent=null;
+            console.log(btn);
+        })
+    </script>
+</body>
+</html>

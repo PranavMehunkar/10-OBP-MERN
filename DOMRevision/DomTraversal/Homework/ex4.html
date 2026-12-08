@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Playlist Navigator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background: #f8fafc;
+        }
+
+        #playlist {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 450px;
+        }
+
+        .song {
+            padding: 15px;
+            margin: 10px 0;
+            background: #e2e8f0;
+            border-radius: 6px;
+        }
+
+        .active {
+            background: #bbf7d0;
+            border: 2px solid #16a34a;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 15px 5px 10px 0;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 15px;
+            padding: 15px;
+            background: #dbeafe;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>My Playlist</h1>
+
+    <div id="playlist">
+        <div class="song">Song 1 - Perfect</div>
+        <div class="song">Song 2 - Believer</div>
+        <div class="song">Song 3 - Memories</div>
+        <div class="song">Song 4 - Counting Stars</div>
+        <div class="song">Song 5 - Shape of You</div>
+    </div>
+
+    <button id="first">First Song</button>
+    <button id="last">Last Song</button>
+
+    <div id="result">No song selected.</div>
+
+    <script>
+        let playlist=document.getElementById('playlist');
+        let selected=playlist.nextElement;
+        console.log(playlist);
+
+        let result=document.getElementById("result");
+
+        function deselectPrevious()
+        {
+            if(selected)
+            {
+                selected.classList.remove('active')
+            }
+        }
+
+        let fSong=document.getElementById("first");
+        fSong.addEventListener('click',function(event){
+            deselectPrevious()
+            playlist.firstElementChild.classList.add('active');
+            selected=playlist.firstElementChild;
+            console.log(fSong);
+            result.textContent=selected.textContent;
+            console.log(result);
+        })
+
+        let lSong=document.getElementById("last");
+        lSong.addEventListener('click',function(event){
+            deselectPrevious();
+            playlist.lastElementChild.classList.add('active');
+            selected=playlist.lastElementChild;
+            console.log(lSong);
+            result.textContent=selected.textContent;
+            console.log(result);
+        })
+    </script>
+</body>
+</html>
