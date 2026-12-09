@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .task-form {
+            margin-bottom: 25px;
+        }
+
+        input {
+            padding: 12px;
+            width: 250px;
+        }
+
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .add {
+            background: #2563eb;
+            color: white;
+        }
+
+        #task-container {
+            max-width: 550px;
+        }
+
+        .task {
+            background: white;
+            padding: 15px;
+            margin: 12px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-radius: 8px;
+        }
+
+        .task.completed {
+            background: #dcfce7;
+            text-decoration: line-through;
+        }
+
+        .complete {
+            background: #16a34a;
+            color: white;
+        }
+
+        .delete {
+            background: #dc2626;
+            color: white;
+        }
+
+        #output {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>My Task Manager</h1>
+
+    <form class="task-form" id="task-form">
+        <input
+            type="text"
+            id="task-input"
+            placeholder="Enter a new task"
+        >
+
+        <button class="add" type="submit">Add Task</button>
+    </form>
+
+    <div id="task-container">
+
+        <div class="task">
+            <span>Complete JavaScript homework</span>
+
+            <div>
+                <button class="complete">Complete</button>
+                <button class="delete">Delete</button>
+            </div>
+        </div>
+
+        <div class="task">
+            <span>Revise DOM concepts</span>
+
+            <div>
+                <button class="complete">Complete</button>
+                <button class="delete">Delete</button>
+            </div>
+        </div>
+
+        <div class="task">
+            <span>Practice array methods</span>
+
+            <div>
+                <button class="complete">Complete</button>
+                <button class="delete">Delete</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="output"></div>
+
+    <script>
+        let taskC=document.getElementById("task-container");
+
+        taskC.addEventListener('click',function(event){
+            let c=false;
+            let d=false;
+
+            if(event.target.matches('.complete'))
+                c=true;
+
+            if(event.target.matches('.delete'))
+                d=true;
+
+                if(c)
+                {
+                    let par=event.target.parentElement;
+                    console.log(par.parentElement);
+
+                    par.parentElement.classList.add('completed');
+
+                    event.target.classList.add('completed')
+
+                    event.target.textContent="Completed";
+                }
+
+                if(d)
+                {
+                    let par=event.target.parentElement;
+                    console.log(par.parentElement);
+
+                    par.parentElement.remove();
+                }
+        })
+
+        let form=document.getElementById("task-form");
+        let input=document.getElementById("task-input");
+
+        form.addEventListener("submit",function(event){
+            event.preventDefault();
+
+            let taskName=input.value.trim();
+            
+            const newTask=document.createElement("div");
+            newTask.classList.add("task");
+
+            const taskText=document.createElement("span");
+            taskText.textContent=taskName;
+
+            const buttonContainer=document.createElement("div");
+
+            const completeBtn=document.createElement("button");
+            completeBtn.classList.add("complete");
+            completeBtn.textContent="Complete";
+
+            const deleteBtn=document.createElement("button");
+            deleteBtn.classList.add("delete");
+            deleteBtn.textContent="Delete";
+
+            buttonContainer.appendChild(completeBtn)
+            buttonContainer.appendChild(deleteBtn)
+
+            newTask.appendChild(taskText);
+            newTask.appendChild(buttonContainer);
+
+            taskC.appendChild(newTask);
+            console.log(taskC);
+        })
+    </script>
+</body>
+</html>

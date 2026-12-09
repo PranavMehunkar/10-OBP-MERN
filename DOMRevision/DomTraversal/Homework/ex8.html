@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notification Panel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background: #f8fafc;
+        }
+
+        .notification {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .notification h3 {
+            margin-top: 0;
+        }
+
+        .delete {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        #output {
+            background: #dbeafe;
+            padding: 15px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Notifications</h1>
+
+    <div class="notification">
+        <h3>Placement Drive</h3>
+        <p>New placement drive registration is open.</p>
+        <button class="delete">Delete</button>
+    </div>
+
+    <div class="notification">
+        <h3>Assignment Reminder</h3>
+        <p>Submit your JavaScript assignment today.</p>
+        <button class="delete">Delete</button>
+    </div>
+
+    <div class="notification">
+        <h3>Workshop Announcement</h3>
+        <p>Web development workshop starts tomorrow.</p>
+        <button class="delete">Delete</button>
+    </div>
+
+    <div id="output">
+        Click a notification to view its details.
+    </div>
+
+    <script>
+        let notifications=document.querySelectorAll('.notification');
+
+        notifications.forEach(e=>{
+            e.addEventListener('click',function(event){
+                let itsHeading=e.querySelector("h3");
+                let itsPara=e.querySelector("p");
+                console.log(itsHeading.textContent);
+                console.log(itsPara.textContent);
+
+            })
+            
+            let btn=e.querySelector('.delete');
+
+            btn.addEventListener('click',function(event){
+                e.remove();
+                console.log("Notification deleted");
+                event.stopPropagation();
+            })
+        })
+    </script>
+</body>
+</html>

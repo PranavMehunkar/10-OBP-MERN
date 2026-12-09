@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .dashboard {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .department {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .employee {
+            background: #f8fafc;
+            padding: 15px;
+            margin: 12px 0;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        .employee.active {
+            background: #dbeafe;
+            border-color: #2563eb;
+        }
+
+        .employee h3 {
+            cursor: pointer;
+        }
+
+        button {
+            padding: 8px 13px;
+            margin: 5px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .previous, .next {
+            background: #2563eb;
+            color: white;
+        }
+
+        .remove {
+            background: #dc2626;
+            color: white;
+        }
+
+        .add {
+            background: #16a34a;
+            color: white;
+        }
+
+        input, select {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        .output {
+            background: #e2e8f0;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            white-space: pre-wrap;
+        }
+
+        .add-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard" id="dashboard">
+
+    <h1>Employee Management</h1>
+
+    <div class="add-section">
+
+        <h2>Add New Employee</h2>
+
+        <form id="employee-form">
+
+            <input
+                type="text"
+                id="employee-name"
+                placeholder="Employee name"
+            >
+
+            <select id="department-select">
+                <option value="engineering">
+                    Engineering
+                </option>
+
+                <option value="marketing">
+                    Marketing
+                </option>
+            </select>
+
+            <button class="add" type="submit">
+                Add Employee
+            </button>
+
+        </form>
+
+    </div>
+
+    <div id="departments">
+
+        <div class="department" data-department="engineering">
+
+            <h2>Engineering Department</h2>
+
+            <div class="employee-container">
+
+                <div class="employee active">
+                    <h3>Rahul Sharma</h3>
+                    <p>Frontend Developer</p>
+
+                    <button class="previous">Previous</button>
+                    <button class="next">Next</button>
+                    <button class="remove">Remove</button>
+                </div>
+
+                <div class="employee">
+                    <h3>Priya Verma</h3>
+                    <p>Backend Developer</p>
+
+                    <button class="previous">Previous</button>
+                    <button class="next">Next</button>
+                    <button class="remove">Remove</button>
+                </div>
+
+                <div class="employee">
+                    <h3>Aman Gupta</h3>
+                    <p>Full Stack Developer</p>
+
+                    <button class="previous">Previous</button>
+                    <button class="next">Next</button>
+                    <button class="remove">Remove</button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="department" data-department="marketing">
+
+            <h2>Marketing Department</h2>
+
+            <div class="employee-container">
+
+                <div class="employee">
+                    <h3>Sneha Patel</h3>
+                    <p>Content Strategist</p>
+
+                    <button class="previous">Previous</button>
+                    <button class="next">Next</button>
+                    <button class="remove">Remove</button>
+                </div>
+
+                <div class="employee">
+                    <h3>Vikram Singh</h3>
+                    <p>Marketing Executive</p>
+
+                    <button class="previous">Previous</button>
+                    <button class="next">Next</button>
+                    <button class="remove">Remove</button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <h2>Dashboard Output</h2>
+
+    <div class="output" id="output">
+        Employee information will appear here.
+    </div>
+
+    <h2>Event Execution Log</h2>
+
+    <div class="output" id="event-log">
+        Event execution order will appear here.
+    </div>
+
+</div>
+
+<script>
+    // Part A
+    const departments = document.getElementById("departments");
+
+    const output = document.getElementById("output");
+    const eventLog = document.getElementById("event-log");
+    const dashboard = document.getElementById("dashboard");
+
+    function showDepartmentInfo() {
+
+        output.textContent =
+            "Direct child elements: " + departments.children.length +
+            "\nTotal child nodes: " + departments.childNodes.length +
+            "\nFirst department: " + departments.firstElementChild.querySelector("h2").textContent +
+            "\nLast department: " + departments.lastElementChild.querySelector("h2").textContent +
+            "\n\n" + getEmployeeCounts();
+    }
+
+    function getEmployeeCounts() {
+
+        let result = "Employee Counts:\n";
+
+        departments.querySelectorAll(".department").forEach(function(department) {
+
+            const name = department.querySelector("h2").textContent;
+            const count = department.querySelectorAll(".employee").length;
+
+            result += name + ": " + count + "\n";
+        });
+
+        return result;
+    }
+
+    showDepartmentInfo();
+
+    departments.addEventListener("click", function(event) {
+
+        if (event.target.matches("h3")) {
+
+            const employee = event.target.parentElement;
+
+            const department = event.target.closest(".department");
+
+            const employeeName = employee.querySelector("h3").textContent;
+            const departmentName = department.querySelector("h2").textContent;
+
+            output.textContent =
+                "Employee Name: " + employeeName +
+                "\nDepartment: " + departmentName +
+                "\n\n" + getEmployeeCounts();
+        }
+    });
+
+    // Part B
+    function selectEmployee(employee) {
+
+        if (!employee) {
+            return;
+        }
+
+        const employees = employee.parentElement.querySelectorAll(".employee");
+
+        employees.forEach(function(item) {
+            item.classList.remove("active");
+        });
+
+        employee.classList.add("active");
+
+        const name = employee.querySelector("h3").textContent;
+        const role = employee.querySelector("p").textContent;
+        const department = employee.closest(".department").querySelector("h2").textContent;
+
+        output.textContent =
+            "Selected Employee: " + name +
+            "\nRole: " + role +
+            "\nDepartment: " + department +
+            "\n\n" + getEmployeeCounts();
+    }
+
+    // Part C
+    function describeElement(element) {
+
+        let description = element.tagName.toLowerCase();
+
+        if (element.id) {
+            description += "#" + element.id;
+        }
+
+        if (element.classList.length > 0) {
+            description += "." + Array.from(element.classList).join(".");
+        }
+
+        return description;
+    }
+
+    function addLog(message) {
+
+        eventLog.textContent += "\n" + message;
+    }
+
+    eventLog.textContent = "Event execution order will appear here.";
+
+    dashboard.addEventListener("click", function(event) {
+
+        addLog(
+            "Dashboard CAPTURE | Target: " +
+            describeElement(event.target) +
+            " | CurrentTarget: " +
+            describeElement(event.currentTarget)
+        );
+
+    }, true);
+
+
+    departments.addEventListener("click", function(event) {
+
+        addLog(
+            "Departments CAPTURE | Target: " +
+            describeElement(event.target) +
+            " | CurrentTarget: " +
+            describeElement(event.currentTarget)
+        );
+
+    }, true);
+
+
+    departments.addEventListener("click", function(event) {
+
+        addLog(
+            "Departments BUBBLE | Target: " +
+            describeElement(event.target) +
+            " | CurrentTarget: " +
+            describeElement(event.currentTarget)
+        );
+
+    });
+
+
+    dashboard.addEventListener("click", function(event) {
+
+        addLog(
+            "Dashboard BUBBLE | Target: " +
+            describeElement(event.target) +
+            " | CurrentTarget: " +
+            describeElement(event.currentTarget)
+        );
+
+    });
+
+    // Part D
+    departments.addEventListener("click", function(event) {
+
+        if (event.target.matches(".remove")) {
+
+            event.stopPropagation();
+
+            const employee = event.target.closest(".employee");
+
+            const department = employee.closest(".department");
+
+            employee.remove();
+
+            output.textContent =
+                "Employee removed successfully!\n\n" +
+                getEmployeeCounts();
+        }
+
+        else if (event.target.matches(".previous")) {
+
+            const employee = event.target.closest(".employee");
+
+            const previousEmployee = employee.previousElementSibling;
+
+            if (previousEmployee) {
+                selectEmployee(previousEmployee);
+            }
+        }
+
+
+        else if (event.target.matches(".next")) {
+
+            const employee = event.target.closest(".employee");
+
+            const nextEmployee = employee.nextElementSibling;
+
+            if (nextEmployee) {
+                selectEmployee(nextEmployee);
+            }
+        }
+
+    });
+
+    // Part E
+
+    const employeeForm = document.getElementById("employee-form");
+    const employeeNameInput = document.getElementById("employee-name");
+    const departmentSelect = document.getElementById("department-select");
+
+
+    employeeForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const employeeName = employeeNameInput.value.trim();
+
+        const departmentValue = departmentSelect.value;
+
+        if (employeeName === "") {
+            alert("Please enter employee name!");
+            return;
+        }
+
+        const department = document.querySelector(
+            '.department[data-department="' + departmentValue + '"]'
+        );
+
+        const employeeContainer = department.querySelector(".employee-container");
+
+        const newEmployee = document.createElement("div");
+        newEmployee.classList.add("employee");
+
+        const heading = document.createElement("h3");
+        heading.textContent = employeeName;
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = "New Employee";
+
+        const previousButton = document.createElement("button");
+        previousButton.classList.add("previous");
+        previousButton.textContent = "Previous";
+
+        const nextButton = document.createElement("button");
+        nextButton.classList.add("next");
+        nextButton.textContent = "Next";
+
+        const removeButton = document.createElement("button");
+        removeButton.classList.add("remove");
+        removeButton.textContent = "Remove";
+
+        newEmployee.appendChild(heading);
+        newEmployee.appendChild(paragraph);
+        newEmployee.appendChild(previousButton);
+        newEmployee.appendChild(nextButton);
+        newEmployee.appendChild(removeButton);
+
+        employeeContainer.appendChild(newEmployee);
+
+        output.textContent =
+            employeeName + " added successfully!\n\n" +
+            getEmployeeCounts();
+
+        employeeNameInput.value = "";
+
+    });
+
+</script>
+
+</body>
+</html>
