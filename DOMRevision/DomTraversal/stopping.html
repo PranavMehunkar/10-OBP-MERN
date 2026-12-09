@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notification Manager</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .notification {
+            background: #f1f5f9;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        button {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        #output {
+            background: #dbeafe;
+            padding: 15px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>My Notifications</h1>
+
+    <div class="notification">
+        <h3>Placement Drive</h3>
+        <p>New placement registration is open.</p>
+        <button class="delete">Delete</button>
+    </div>
+
+    <div class="notification">
+        <h3>Assignment Reminder</h3>
+        <p>Submit your JavaScript assignment today.</p>
+        <button class="delete">Delete</button>
+    </div>
+
+    <div class="notification">
+        <h3>Workshop Announcement</h3>
+        <p>Web development workshop starts tomorrow.</p>
+        <button class="delete">Delete</button>
+    </div>
+
+    <div id="output">
+        Click a notification to view details.
+    </div>
+
+    <script>
+        let notifications=document.querySelectorAll('.notification');
+
+        notifications.forEach(e=>{
+            e.addEventListener('click',function(event){
+                let itsHeading=e.querySelector('h3');
+                let itsPara=e.querySelector('p');
+                console.log(itsHeading.textContent);
+                console.log(itsPara.textContent);
+            },true)
+
+            let itsdeleteButton=e.querySelector('.delete');
+            itsdeleteButton.addEventListener('click',function(event)
+            {
+                e.remove();
+                alert("Notification deleted");
+                event.stopPropagation();
+            })
+        })
+    </script>
+
+</body>
+</html>
