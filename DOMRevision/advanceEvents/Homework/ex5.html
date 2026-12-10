@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mouse Position Inside Elements</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8fafc;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        .boxes {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #2563eb;
+            color: white;
+            border-radius: 10px;
+            cursor: crosshair;
+        }
+
+        #box1 {
+            width: 150px;
+            height: 150px;
+        }
+
+        #box2 {
+            width: 200px;
+            height: 120px;
+            background: #15803d;
+        }
+
+        #box3 {
+            width: 120px;
+            height: 200px;
+            background: #9333ea;
+        }
+
+        .information {
+            padding: 20px;
+            background: #e2e8f0;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Mouse Position Explorer</h1>
+
+        <p>Move your mouse inside any box.</p>
+
+        <div class="boxes">
+
+            <div class="box" id="box1">Box 1</div>
+
+            <div class="box" id="box2">Box 2</div>
+
+            <div class="box" id="box3">Box 3</div>
+
+        </div>
+
+        <div class="information">
+
+            <h3 id="boxName">Selected Box: None</h3>
+
+            <p id="coordinates">Offset X: 0 | Offset Y: 0</p>
+
+            <p id="clickPosition">Click Position: None</p>
+
+            <p id="status">Status: Waiting</p>
+
+        </div>
+
+    </div>
+
+    <script>
+        let box1=document.getElementById('box1');
+        let box2=document.getElementById('box2');
+        let box3=document.getElementById('box3');
+        let boxName=document.getElementById('boxName')
+        let coord=document.getElementById('coordinates')
+        let click=document.getElementById('clickPosition');
+        let status=document.getElementById('status');
+
+        box1.addEventListener('mousemove',function(event){
+            boxName.textContent=box1.textContent;
+            coord.textContent=`Offset X: ${event.offsetX} | Offset Y: ${event.offsetY}`;
+            click.textContent=`Click Position: ${event.clientX} | ${event.clientY}`;
+        });
+
+        box1.addEventListener('mousedown',function(event){
+            status.textContent="Mouse entered the box1";
+        })
+
+        box1.addEventListener('mouseup',function(event){
+            status.textContent="Mouse leave the box1";
+        })
+
+        box2.addEventListener('mousemove',function(event){
+            boxName.textContent=box2.textContent;
+            coord.textContent=`Offset X: ${event.offsetX} | Offset Y: ${event.offsetY}`;
+            click.textContent=`Click Position: ${event.clientX} | ${event.clientY}`;
+        })
+
+        box2.addEventListener('mousedown',function(event){
+            status.textContent="Mouse entered the box2";
+        })
+
+        box2.addEventListener('mouseup',function(event){
+            status.textContent="Mouse leave the box2";
+        })
+
+        box3.addEventListener('mousemove',function(event){
+            boxName.textContent=box3.textContent;
+            coord.textContent=`Offset X: ${event.offsetX} | Offset Y: ${event.offsetY}`;
+            click.textContent=`Click Position: ${event.clientX} | ${event.clientY}`;
+        })
+
+        box3.addEventListener('mousedown',function(event){
+            status.textContent="Mouse entered the box3";
+        })
+
+        box3.addEventListener('mouseup',function(event){
+            status.textContent="Mouse leave the box3";
+        })
+    </script>
+
+</body>
+</html>

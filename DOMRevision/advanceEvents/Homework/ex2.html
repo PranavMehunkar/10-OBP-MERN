@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Keyboard Shortcut Manager</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8fafc;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .shortcut {
+            padding: 15px;
+            background: #e0f2fe;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+
+        .status {
+            background: #f1f5f9;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+        #message {
+            color: #15803d;
+            font-weight: bold;
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Shortcut Manager</h1>
+
+        <h3>Available Shortcuts</h3>
+
+        <div class="shortcut">Ctrl + S — Save</div>
+        <div class="shortcut">Ctrl + B — Bold</div>
+        <div class="shortcut">Ctrl + Z — Undo</div>
+        <div class="shortcut">Shift + A — Custom Action</div>
+        <div class="shortcut">Alt + Enter — Fullscreen Request</div>
+
+        <div class="status">
+
+            <p id="modifierStatus">
+                Ctrl: No | Shift: No | Alt: No
+            </p>
+
+            <p id="message">Press a keyboard shortcut.</p>
+
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener("keydown",function(event){
+            document.getElementById("modifierStatus").innerText =
+            "Ctrl: " + (event.ctrlKey ? "Yes" : "No") +
+            " | Shift: " + (event.shiftKey ? "Yes" : "No") +
+            " | Alt: " + (event.altKey ? "Yes" : "No");
+
+            let message = document.getElementById("message");
+
+            if(event.ctrlKey && event.key.toLowerCase=="s"){
+                event.preventDefault();
+                console.log("ctrl+s");
+                message.innerText="Save";
+            }
+            
+            else if(event.ctrlKey && event.key.toLowerCase()==="b"){
+                event.preventDefault();
+                message.innerText="Bold";
+            }
+        
+            else if(event.ctrlKey && event.key.toLowerCase()==="z"){
+                event.preventDefault();
+                message.innerText="Undo";
+            }
+        
+            else if(event.shiftKey && event.key.toLowerCase()==="a"){
+                event.preventDefault();
+                message.innerText="Custom Action";
+            }
+        
+            else if(event.altKey && (event.key==="Enter")){
+                event.preventDefault();
+                message.innerText="Fullscreen Request";
+            }
+
+            else if(event.key==="Escape"){
+                message.innerText="Escape";
+            }
+        })
+
+    document.addEventListener("keyup", function(event) {
+
+        document.getElementById("modifierStatus").innerText =
+        "Ctrl: " + (event.ctrlKey ? "Yes" : "No") +
+        " | Shift: " + (event.shiftKey ? "Yes" : "No") +
+        " | Alt: " + (event.altKey ? "Yes" : "No");
+
+    });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Keyboard Activity Monitor</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .monitor {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .display {
+            background: #dbeafe;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .key {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .information {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="monitor">
+
+        <h1>Keyboard Activity Monitor</h1>
+
+        <div class="display">
+            <p>Last Pressed Key</p>
+            <div class="key" id="pressedKey">None</div>
+        </div>
+
+        <div class="information">
+            <p id="releasedKey">Released Key: None</p>
+            <p id="keyStatus">Status: Waiting</p>
+            <p id="pressCount">Total Presses: 0</p>
+            <p id="specialMessage">Special key messages appear here.</p>
+        </div>
+
+    </div>
+
+    <script>
+        let count=0;
+
+        document.addEventListener("keydown",function(event){
+            let key=event.key;
+            document.getElementById("pressedKey").innerText=key;
+            console.log(key);
+            count++;
+            document.getElementById("pressCount").innerText="Total Presses: " + count;
+            
+            if(
+                key==="ArrowUp" ||
+                key==="ArrowDown" ||
+                key==="ArrowLeft" ||
+                key==="ArrowRight" 
+            ) {
+            document.getElementById("specialMessage").innerText =
+                "Arrow key pressed: " + key;
+        }
+
+            if(key===" ") {
+            document.getElementById("specialMessage").innerText =
+                "Space key pressed";
+            }
+
+            if(key==="Escape") {
+            document.getElementById("pressedKey").innerText ="None";
+            document.getElementById("releasedKey").innerText =
+                "Released Key: None";
+            document.getElementById("keyStatus").innerText =
+                "Status: Waiting";
+            document.getElementById("specialMessage").innerText =
+                "Information cleared!";
+            }
+        });
+
+        document.addEventListener("keyup",function(event){
+            document.getElementById("releasedKey").innerText="Released Key: " + event.key;
+        })
+    </script>
+
+</body>
+</html>

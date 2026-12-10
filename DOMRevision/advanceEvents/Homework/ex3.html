@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Keyboard Character Controller</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .game-area {
+            width: 700px;
+            height: 400px;
+            margin: 30px auto;
+            background: #334155;
+            border: 3px solid #64748b;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .player {
+            width: 50px;
+            height: 50px;
+            background: #38bdf8;
+            border-radius: 10px;
+            position: absolute;
+            left: 50px;
+            top: 50px;
+        }
+
+        .information {
+            background: #1e293b;
+            max-width: 700px;
+            margin: auto;
+            padding: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Control the Character</h1>
+
+    <p>Use the arrow keys to move the player.</p>
+
+    <div class="game-area" id="gameArea">
+
+        <div class="player" id="player"></div>
+
+    </div>
+
+    <div class="information">
+        <p id="direction">Direction: None</p>
+        <p id="status">Status: Waiting for keyboard input</p>
+    </div>
+
+    <script>
+        let player=document.getElementById("player");
+        let gameArea=document.getElementById("gameArea");
+        
+        let x=50;
+        let y=50;
+
+        let movement=20;
+
+        document.addEventListener("keydown",function(event){
+           let direction = document.getElementById("direction");
+            let status = document.getElementById("status");
+
+            if(event.key==="ArrowLeft") {
+                 event.preventDefault();
+
+                if (x > 0) {
+                    x = x - movement;
+                }
+
+                direction.innerText = "Direction: Left";
+            }
+
+            else if (event.key === "ArrowRight") {
+                event.preventDefault();
+
+                if (x < gameArea.clientWidth - player.offsetWidth) {
+                    x = x + movement;
+                }
+
+                direction.innerText = "Direction: Right";
+            }
+
+            else if (event.key === "ArrowUp") {
+                event.preventDefault();
+
+                if (y > 0) {
+                    y = y - movement;
+                }
+
+                direction.innerText = "Direction: Up";
+            }
+
+            else if (event.key === "ArrowDown") {
+                event.preventDefault();
+
+                if (y < gameArea.clientHeight - player.offsetHeight) {
+                    y = y + movement;
+                }
+
+                direction.innerText = "Direction: Down";
+            }
+
+            player.style.left = x + "px";
+            player.style.top = y + "px";
+
+            status.innerText = "Status: Moving";
+        })
+
+        document.addEventListener("keyup", function(event) {
+
+            if (
+                event.key === "ArrowLeft" ||
+                event.key === "ArrowRight" ||
+                event.key === "ArrowUp" ||
+                event.key === "ArrowDown"
+            ) {
+                document.getElementById("status").innerText =
+                    "Status: Movement key released";
+            }
+    });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mouse Coordinate Calculator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+        }
+
+        .dashboard {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        .coordinate {
+            display: inline-block;
+            width: 22%;
+            padding: 15px;
+            margin: 5px;
+            background: #dbeafe;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .scroll-section {
+            height: 1200px;
+            padding: 60px;
+            background: linear-gradient(#e0f2fe, #cbd5e1);
+        }
+
+        .scroll-section h2 {
+            margin-bottom: 300px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <h1>Mouse Coordinate Calculator</h1>
+
+        <div class="coordinate">
+            <h3>Client X/Y</h3>
+            <p id="clientInfo">0 / 0</p>
+        </div>
+
+        <div class="coordinate">
+            <h3>Page X/Y</h3>
+            <p id="pageInfo">0 / 0</p>
+        </div>
+
+        <div class="coordinate">
+            <h3>Difference</h3>
+            <p id="differenceInfo">0 / 0</p>
+        </div>
+
+        <div class="coordinate">
+            <h3>Click Position</h3>
+            <p id="clickInfo">Not clicked</p>
+        </div>
+
+        <button id="resetButton">Reset Coordinates</button>
+
+    </div>
+
+    <div class="scroll-section">
+
+        <h2>Move your mouse around this section.</h2>
+
+        <p>Scroll down and observe the coordinate differences.</p>
+
+    </div>
+
+    <script>
+        let cinfo=document.getElementById('clientInfo');
+        let pinfo=document.getElementById('pageInfo');
+        let dinfo=document.getElementById('differenceInfo');
+        let clinfo=document.getElementById('clickInfo');
+        let reset=document.getElementById('resetButton');
+
+        document.addEventListener('mousemove',function(event){
+            cinfo.textContent=`${event.clientX} / ${event.clientY}`;
+            pinfo.textContent=`${event.pageX} / ${event.pageY}`;
+            dinfo.textContent=`${event.clientX-event.pageX} / ${event.clientY-event.pageY}`;
+        })
+
+        document.addEventListener('click',function(event){
+            clinfo.textContent=`${event.offsetX} / ${event.offsetY}`;
+        })
+
+        reset.addEventListener('click',function(event){
+            document.getElementById("clientInfo").innerText = "0 / 0";
+            document.getElementById("pageInfo").innerText = "0 / 0";
+            document.getElementById("differenceInfo").innerText = "0 / 0";
+            document.getElementById("clickInfo").innerText = "Not clicked";
+        })
+    </script>
+
+</body>
+</html>
