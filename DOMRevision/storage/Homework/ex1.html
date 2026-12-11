@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Remember My Visit</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eff6ff;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .info {
+            padding: 15px;
+            margin: 15px 0;
+            background-color: #dbeafe;
+        }
+
+        button {
+            padding: 12px 18px;
+            margin: 5px;
+            border: none;
+            background-color: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Welcome to My Website</h1>
+
+        <div class="info">
+            <h3>LocalStorage Information</h3>
+            <p id="localMessage">Waiting for information...</p>
+        </div>
+
+        <div class="info">
+            <h3>SessionStorage Information</h3>
+            <p id="sessionMessage">Waiting for information...</p>
+        </div>
+
+        <button id="clearLocal">Clear LocalStorage Record</button>
+
+        <button id="clearSession">Clear Session Record</button>
+
+    </div>
+
+    <script>
+        let localMess=document.getElementById('localMessage');
+        let sessionMess=document.getElementById('sessionMessage');
+
+        let visitRecord = localStorage.getItem("visit");
+
+        if (visitRecord === null) {
+            localStorage.setItem("visit", "visited");
+
+            localMess.innerText = "Welcome! This is your first visit to our website.";
+        } else {
+            localMess.innerText = "Welcome back! You have visited this website before.";
+        }
+
+        sessionStorage.setItem("sessionVisit", "visited");
+
+        sessionMess.innerText = "You have opened this website in the current browser tab."
+
+        let clearLocal=document.getElementById('clearLocal');
+        let clearSession=document.getElementById('clearSession');
+
+        clearLocal.addEventListener('click',function(event){
+            localStorage.removeItem("visit");
+
+            localMess.innerText = "LocalStorage record has been cleared.";
+        })
+
+        clearSession.addEventListener('click',function(event){
+            sessionStorage.removeItem("sessionVisit");
+
+            sessionMess.innerText = "SessionStorage record has been cleared.";
+        })
+    </script>
+</body>
+</html>
