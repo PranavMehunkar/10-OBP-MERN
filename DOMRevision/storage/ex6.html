@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Persistent Shopping Cart</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background-color: #f1f5f9;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .products {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .product {
+            width: 190px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cart {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+        }
+
+        .cart-item {
+            padding: 12px;
+            margin: 8px 0;
+            background-color: #e2e8f0;
+        }
+
+        #total {
+            font-weight: bold;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>My Shopping Store</h1>
+
+        <h2>Available Products</h2>
+
+        <div class="products">
+
+            <div class="product">
+                <h3>Shoes</h3>
+                <p>Price: ₹2500</p>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <h3>Watch</h3>
+                <p>Price: ₹1800</p>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <h3>Headphones</h3>
+                <p>Price: ₹1200</p>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <h3>Backpack</h3>
+                <p>Price: ₹900</p>
+                <button>Add to Cart</button>
+            </div>
+
+        </div>
+
+        <div class="cart">
+
+            <h2>My Cart</h2>
+
+            <p>Total Products: <span id="cartCount">0</span></p>
+
+            <div id="cartItems">
+                Your cart is empty.
+            </div>
+
+            <p id="total">Total: ₹0</p>
+
+            <button id="clearCartBtn">Clear Cart</button>
+
+        </div>
+
+    </div>
+
+    <script> 
+        const products = document.querySelectorAll(".product");
+        const cartItems = document.getElementById("cartItems");
+        const cartCount = document.getElementById("cartCount");
+        const total = document.getElementById("total");
+        const clearCartBtn = document.getElementById("clearCartBtn");
+
+        let cart = [];
+
+        products.forEach(function(product) {
+
+            const button = product.querySelector("button");
+
+            button.addEventListener("click", function() {
+
+                const name = product.querySelector("h3").textContent;
+
+                const priceText = product.querySelector("p").textContent;
+                const price = Number(priceText.replace("Price: ₹", ""));
+
+                const item = {
+                    name: name,
+                    price: price
+                };
+
+                cart.push(item);
+
+                localStorage.setItem("shoppingCart", JSON.stringify(cart));
+
+                displayCart();
+
+            });
+
+        });
+
+        function displayCart() {
+
+            cartItems.innerHTML = "";
+
+            if (cart.length === 0) {
+                cartItems.textContent = "Your cart is empty.";
+            }
+
+            let totalPrice = 0;
+
+            cart.forEach(function(item) {
+
+                const div = document.createElement("div");
+
+                div.className = "cart-item";
+
+                div.textContent = item.name + " - ₹" + item.price;
+
+                cartItems.appendChild(div);
+
+                totalPrice += item.price;
+
+            });
+
+            cartCount.textContent = cart.length;
+
+            total.textContent = "Total: ₹" + totalPrice;
+
+        }
+
+        window.addEventListener("load", function() {
+
+            const savedCart = localStorage.getItem("shoppingCart");
+
+            if (savedCart !== null) {
+
+                cart = JSON.parse(savedCart);
+
+            }
+
+            displayCart();
+
+        });
+
+        clearCartBtn.addEventListener("click", function() {
+
+            cart = [];
+
+            localStorage.removeItem("shoppingCart");
+
+            displayCart();
+
+        });
+
+    </script>
+</body>
+</html>

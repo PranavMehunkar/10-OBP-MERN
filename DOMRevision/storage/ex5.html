@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Settings Panel</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background-color: #f1f5f9;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: 10px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin-top: 10px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .preview {
+            margin-top: 25px;
+            padding: 25px;
+            background-color: #e2e8f0;
+            color: #1e293b;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>My Website Settings</h2>
+
+        <label>Select Theme</label>
+
+        <select id="themeSelect">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="blue">Blue</option>
+        </select>
+
+        <label>Select Font Size</label>
+
+        <select id="fontSelect">
+            <option value="small">Small</option>
+            <option value="medium">Medium</option>
+            <option value="large">Large</option>
+        </select>
+
+        <button id="applyBtn">Apply Settings</button>
+
+        <div class="preview" id="preview">
+            <h2>Preview Section</h2>
+            <p>Your selected theme and font size will be applied here.</p>
+        </div>
+
+    </div>
+
+    <script>
+        const themeSelect = document.getElementById("themeSelect");
+        const fontSelect = document.getElementById("fontSelect");
+        const applyBtn = document.getElementById("applyBtn");
+        const preview = document.getElementById("preview");
+
+        const defaultSettings = {
+            theme: "light",
+            fontSize: "medium"
+        };
+
+        function applySettings(settings) {
+
+            if (settings.theme === "light") {
+                preview.style.backgroundColor = "#e2e8f0";
+                preview.style.color = "#1e293b";
+            }
+            else if (settings.theme === "dark") {
+                preview.style.backgroundColor = "#1e293b";
+                preview.style.color = "white";
+            }
+            else if (settings.theme === "blue") {
+                preview.style.backgroundColor = "#2563eb";
+                preview.style.color = "white";
+            }
+
+            if (settings.fontSize === "small") {
+                preview.style.fontSize = "14px";
+            }
+            else if (settings.fontSize === "medium") {
+                preview.style.fontSize = "18px";
+            }
+            else if (settings.fontSize === "large") {
+                preview.style.fontSize = "24px";
+            }
+
+        }
+
+        applyBtn.addEventListener("click", function() {
+
+            const settings = {
+                theme: themeSelect.value,
+                fontSize: fontSelect.value
+            };
+
+            localStorage.setItem("websiteSettings", JSON.stringify(settings));
+
+            applySettings(settings);
+
+        });
+
+        window.addEventListener("load", function() {
+
+            const savedSettings = localStorage.getItem("websiteSettings");
+
+            if (savedSettings !== null) {
+
+                const settings = JSON.parse(savedSettings);
+
+                themeSelect.value = settings.theme;
+                fontSelect.value = settings.fontSize;
+
+                applySettings(settings);
+
+            }
+            else {
+
+                themeSelect.value = defaultSettings.theme;
+                fontSelect.value = defaultSettings.fontSize;
+
+                applySettings(defaultSettings);
+
+            }
+
+        });
+
+    </script>
+</body>
+</html>
