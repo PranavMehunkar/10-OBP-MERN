@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Profile Manager</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f3ff;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 12px 18px;
+            margin: 5px;
+            background-color: #7c3aed;
+            color: white;
+            border: none;
+        }
+
+        .profile {
+            padding: 15px;
+            margin-top: 20px;
+            background-color: #ede9fe;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>Student Profile</h2>
+
+        <input type="text" id="studentName"
+               placeholder="Student Name">
+
+        <input type="text" id="rollNumber"
+               placeholder="Roll Number">
+
+        <input type="text" id="course"
+               placeholder="Course Name">
+
+        <input type="number" id="percentage"
+               placeholder="Percentage">
+
+        <button id="saveBtn">Save Profile</button>
+
+        <button id="loadBtn">Load Profile</button>
+
+        <button id="deleteBtn">Delete Profile</button>
+
+        <div class="profile" id="profileResult">
+            <h3>Student Information</h3>
+            <p>No profile available.</p>
+        </div>
+
+    </div>
+
+    <script>
+        let studentInfo={};
+        let sName=document.getElementById('studentName');
+        let rollNum=document.getElementById('rollNumber');
+        let course=document.getElementById('course');
+        let percent=document.getElementById('percentage');
+
+        let save=document.getElementById('saveBtn');
+        let load=document.getElementById('loadBtn');
+        let profResult=document.getElementById('profileResult');
+        let deleteBtn=document.getElementById('deleteBtn');
+
+        save.addEventListener('click',function(event){
+            studentInfo.name=sName.value;
+            studentInfo.rollNum=rollNum.value;
+            studentInfo.course=course.value;
+            studentInfo.percent=percent.value;
+            localStorage.setItem('studentDetail',JSON.stringify(studentInfo));
+            profResult.innerHTML=`Name of the student is ${sName.value} Roll Number is ${rollNum.value} Course is ${course.value} Percentage is ${percent.value}`;
+        })
+
+        load.addEventListener('click',function(event){
+            let savedStudentInfo=JSON.parse(localStorage.getItem('studentDetail'));
+            sName.value=savedStudentInfo.name;
+            rollNum.value=savedStudentInfo.rollNum;
+            course.value=savedStudentInfo.course;
+            percent.value=savedStudentInfo.percent;
+            profResult.innerHTML='No student profile is available';
+        })
+
+        deleteBtn.addEventListener('click',function(event){
+            localStorage.removeItem('sName');
+            localStorage.removeItem('rollNum');
+            localStorage.removeItem('course');
+            localStorage.removeItem('percent');
+            sName.value='';
+            rollNum.value='';
+            course.value='';
+            percent.value='';
+
+            profResult.textContent='Profile removed successfully!';
+
+        })
+    </script>
+</body>
+</html>

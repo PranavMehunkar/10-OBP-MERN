@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Persistent Task Manager</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 70%;
+            padding: 12px;
+        }
+
+        button {
+            padding: 12px 18px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+        }
+
+        .task {
+            padding: 12px;
+            margin: 10px 0;
+            background-color: #dbeafe;
+        }
+
+        #taskList {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>My Task Manager</h2>
+
+        <input type="text" id="taskInput"
+               placeholder="Enter a new task">
+
+        <button id="addBtn">Add Task</button>
+
+        <div id="taskList">
+            No tasks available.
+        </div>
+
+        <button id="clearBtn">Clear All Tasks</button>
+
+    </div>
+
+    <script>
+        const taskInput = document.getElementById("taskInput");
+        const addBtn = document.getElementById("addBtn");
+        const clearBtn = document.getElementById("clearBtn");
+        const taskList = document.getElementById("taskList");
+
+        let tasks = [];
+
+        const savedTasks = localStorage.getItem("tasks");
+
+        if (savedTasks !== null) {
+            tasks = JSON.parse(savedTasks);
+        }
+
+        function displayTasks() {
+            taskList.innerHTML = "";
+
+            if (tasks.length === 0) {
+                taskList.innerHTML = "No tasks available.";
+                return;
+            }
+
+            tasks.forEach(function(task, index) {
+                const div = document.createElement("div");
+
+                div.className = "task";
+                div.textContent = (index + 1) + ". " + task;
+
+                taskList.appendChild(div);
+            });
+        }
+
+        addBtn.addEventListener("click", function() {
+
+            const task = taskInput.value.trim();
+
+            if (task === "") {
+                alert("Please enter a task!");
+                return;
+            }
+
+            tasks.push(task);
+
+            const jsonTasks = JSON.stringify(tasks);
+
+            localStorage.setItem("tasks", jsonTasks);
+
+            displayTasks();
+
+            taskInput.value = "";
+        });
+
+        clearBtn.addEventListener("click", function() {
+
+            tasks = [];
+
+            localStorage.removeItem("tasks");
+
+            displayTasks();
+        });
+
+        displayTasks();
+
+    </script>
+</body>
+</html>

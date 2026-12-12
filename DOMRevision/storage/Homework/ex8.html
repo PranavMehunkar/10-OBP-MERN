@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Auto Save Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f9ff;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin-top: 15px;
+            background-color: #0284c7;
+            color: white;
+            border: none;
+        }
+
+        #status {
+            margin-top: 20px;
+            background-color: #e0f2fe;
+            padding: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>Student Registration</h2>
+
+        <input type="text" id="nameInput"
+               placeholder="Full Name">
+
+        <input type="email" id="emailInput"
+               placeholder="Email Address">
+
+        <input type="tel" id="phoneInput"
+               placeholder="Phone Number">
+
+        <input type="text" id="collegeInput"
+               placeholder="College Name">
+
+        <button id="clearBtn">Clear Form</button>
+
+        <div id="status">
+            Form is ready.
+        </div>
+
+    </div>
+
+    <script>
+        const nameInput = document.getElementById("nameInput");
+        const emailInput = document.getElementById("emailInput");
+        const phoneInput = document.getElementById("phoneInput");
+        const collegeInput = document.getElementById("collegeInput");
+
+        const clearBtn = document.getElementById("clearBtn");
+        const status = document.getElementById("status");
+
+        const savedData = localStorage.getItem("registrationForm");
+
+        let formData = {
+            name: "",
+            email: "",
+            phone: "",
+            college: ""
+        };
+
+        if (savedData !== null) {
+
+            formData = JSON.parse(savedData);
+
+            nameInput.value = formData.name;
+            emailInput.value = formData.email;
+            phoneInput.value = formData.phone;
+            collegeInput.value = formData.college;
+
+            status.textContent = "Previous form data restored!";
+
+        } else {
+            status.textContent = "Form is ready.";
+        }
+
+        function saveForm() {
+
+            formData = {
+                name: nameInput.value,
+                email: emailInput.value,
+                phone: phoneInput.value,
+                college: collegeInput.value
+            };
+
+            const jsonData = JSON.stringify(formData);
+
+            localStorage.setItem("registrationForm", jsonData);
+
+            status.textContent = "Form information saved successfully!";
+        }
+
+        nameInput.addEventListener("input", saveForm);
+        emailInput.addEventListener("input", saveForm);
+        phoneInput.addEventListener("input", saveForm);
+        collegeInput.addEventListener("input", saveForm);
+
+        clearBtn.addEventListener("click", function() {
+
+            nameInput.value = "";
+            emailInput.value = "";
+            phoneInput.value = "";
+            collegeInput.value = "";
+
+            formData = {
+                name: "",
+                email: "",
+                phone: "",
+                college: ""
+            };
+
+            localStorage.removeItem("registrationForm");
+
+            status.textContent = "Form cleared successfully!";
+        });
+
+    </script>
+</body>
+</html>

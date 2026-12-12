@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Personal Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .section {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 12px 18px;
+            margin: 5px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+        }
+
+        .task {
+            background-color: #dbeafe;
+            padding: 12px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>My Personal Dashboard</h1>
+
+        <div class="section">
+
+            <h2>User Profile</h2>
+
+            <input type="text" id="nameInput"
+                   placeholder="Enter your name">
+
+            <button id="saveNameBtn">Save Name</button>
+
+            <h3 id="welcomeMessage">Welcome!</h3>
+
+        </div>
+
+        <div class="section">
+
+            <h2>Dashboard Theme</h2>
+
+            <select id="themeSelect">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="blue">Blue</option>
+            </select>
+
+            <button id="applyThemeBtn">Apply Theme</button>
+
+        </div>
+
+        <div class="section">
+
+            <h2>Daily Tasks</h2>
+
+            <input type="text" id="taskInput"
+                   placeholder="Enter a task">
+
+            <button id="addTaskBtn">Add Task</button>
+
+            <div id="taskList">
+                No tasks available.
+            </div>
+
+        </div>
+
+        <div class="section">
+
+            <h2>Dashboard Management</h2>
+
+            <button id="clearDashboardBtn">
+                Clear Dashboard
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+        // SECTION 1
+        const nameInput = document.getElementById("nameInput");
+        const saveNameBtn = document.getElementById("saveNameBtn");
+        const welcomeMessage = document.getElementById("welcomeMessage");
+
+        const themeSelect = document.getElementById("themeSelect");
+        const applyThemeBtn = document.getElementById("applyThemeBtn");
+
+        const taskInput = document.getElementById("taskInput");
+        const addTaskBtn = document.getElementById("addTaskBtn");
+        const taskList = document.getElementById("taskList");
+
+        const clearDashboardBtn = document.getElementById("clearDashboardBtn");
+
+        // SECTION 2
+
+        let savedName = localStorage.getItem("username");
+
+        if (savedName) {
+            welcomeMessage.innerText = "Welcome, " + savedName + "!";
+            nameInput.value = savedName;
+        }
+
+
+        saveNameBtn.addEventListener("click", function() {
+
+            const name = nameInput.value.trim();
+
+            if (name === "") {
+                alert("Please enter your name!");
+                return;
+            }
+
+            localStorage.setItem("username", name);
+
+            welcomeMessage.innerText = "Welcome, " + name + "!";
+
+        });
+
+
+        // SECTION 3
+
+        let savedTheme = localStorage.getItem("theme") || "light";
+
+        themeSelect.value = savedTheme;
+
+
+        function applyTheme(theme) {
+
+            if (theme === "dark") {
+
+                document.body.style.backgroundColor = "#1e293b";
+                document.body.style.color = "white";
+
+                document.querySelectorAll(".section").forEach(section => {
+                    section.style.backgroundColor = "#334155";
+                });
+
+            }
+
+            else if (theme === "blue") {
+
+                document.body.style.backgroundColor = "#dbeafe";
+                document.body.style.color = "#1e3a8a";
+
+                document.querySelectorAll(".section").forEach(section => {
+                    section.style.backgroundColor = "#bfdbfe";
+                });
+
+            }
+
+            else {
+
+                document.body.style.backgroundColor = "#f1f5f9";
+                document.body.style.color = "black";
+
+                document.querySelectorAll(".section").forEach(section => {
+                    section.style.backgroundColor = "white";
+                });
+
+            }
+
+        }
+
+
+        applyTheme(savedTheme);
+
+        applyThemeBtn.addEventListener("click", function() {
+
+            const selectedTheme = themeSelect.value;
+
+            localStorage.setItem("theme", selectedTheme);
+
+            applyTheme(selectedTheme);
+
+        });
+
+
+        // SECTION 4
+
+        let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+        function saveTasks() {
+
+            localStorage.setItem("tasks", JSON.stringify(tasks));
+
+        }
+
+        function displayTasks() {
+
+            taskList.innerHTML = "";
+
+            if (tasks.length === 0) {
+                taskList.innerText = "No tasks available.";
+                return;
+            }
+
+            tasks.forEach((task, index) => {
+
+                const div = document.createElement("div");
+
+                div.className = "task";
+
+                div.innerHTML = `
+                    <input
+                        type="checkbox"
+                        ${task.completed ? "checked" : ""}
+                        onchange="toggleTask(${index})"
+                        style="width: auto;"
+                    >
+
+                    <span style="
+                        text-decoration: ${task.completed ? "line-through" : "none"};
+                    ">
+                        ${task.name}
+                    </span>
+                `;
+
+                taskList.appendChild(div);
+
+            });
+
+        }
+
+        addTaskBtn.addEventListener("click", function() {
+
+            const taskName = taskInput.value.trim();
+
+            if (taskName === "") {
+                alert("Please enter a task!");
+                return;
+            }
+
+            const taskObject = {
+                name: taskName,
+                completed: false
+            };
+
+            tasks.push(taskObject);
+
+            saveTasks();
+
+            displayTasks();
+
+            taskInput.value = "";
+
+        });
+
+        function toggleTask(index) {
+
+            tasks[index].completed = !tasks[index].completed;
+
+            saveTasks();
+
+            displayTasks();
+
+        }
+
+
+        displayTasks();
+
+        // SECTION 5
+
+        clearDashboardBtn.addEventListener("click", function() {
+
+            localStorage.removeItem("username");
+            localStorage.removeItem("theme");
+            localStorage.removeItem("tasks");
+
+            nameInput.value = "";
+            welcomeMessage.innerText = "Welcome!";
+
+            themeSelect.value = "light";
+            applyTheme("light");
+
+            tasks = [];
+
+            displayTasks();
+
+            alert("Dashboard cleared successfully!");
+
+        });
+
+    </script>
+</body>
+</html>

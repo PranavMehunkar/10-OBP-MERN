@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Persistent Counter</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ecfeff;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+        }
+
+        #count {
+            font-size: 60px;
+            margin: 25px;
+            color: #0891b2;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 5px;
+            background-color: #0891b2;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>My Persistent Counter</h2>
+
+        <div id="count">0</div>
+
+        <button id="incrementBtn">Increment</button>
+
+        <button id="decrementBtn">Decrement</button>
+
+        <button id="resetBtn">Reset</button>
+
+        <p id="status">Counter is ready.</p>
+
+    </div>
+
+    <script>
+        const countDisplay = document.getElementById("count");
+        const incrementBtn = document.getElementById("incrementBtn");
+        const decrementBtn = document.getElementById("decrementBtn");
+        const resetBtn = document.getElementById("resetBtn");
+        const status = document.getElementById("status");
+
+        const savedCount = localStorage.getItem("count");
+
+        let count = savedCount !== null ? Number(savedCount) : 0;
+
+        function updateCounter() {
+            countDisplay.textContent = count;
+
+            localStorage.setItem("count", count);
+        }
+
+        incrementBtn.addEventListener("click", function() {
+            count++;
+
+            updateCounter();
+
+            status.textContent = "Counter incremented!";
+        });
+
+        decrementBtn.addEventListener("click", function() {
+            count--;
+
+            updateCounter();
+
+            status.textContent = "Counter decremented!";
+        });
+
+        resetBtn.addEventListener("click", function() {
+            count = 0;
+
+            updateCounter();
+
+            status.textContent = "Counter reset successfully!";
+        });
+
+        updateCounter();
+
+    </script>
+</body>
+</html>

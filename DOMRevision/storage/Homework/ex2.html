@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Personal Expense Entry</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0fdf4;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 12px 18px;
+            margin: 5px;
+            background-color: #16a34a;
+            color: white;
+            border: none;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #dcfce7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>Add an Expense</h2>
+
+        <input type="text" id="expenseName"
+               placeholder="Expense Name">
+
+        <input type="number" id="expenseAmount"
+               placeholder="Expense Amount">
+
+        <button id="saveBtn">Save Expense</button>
+
+        <button id="loadBtn">Load Expense</button>
+
+        <button id="deleteBtn">Delete Expense</button>
+
+        <div class="result" id="expenseResult">
+            No expense loaded.
+        </div>
+
+    </div>
+
+    <script>
+        let expName=document.getElementById('expenseName');
+        let expAmount=document.getElementById('expenseAmount');
+        let saveBtn=document.getElementById('saveBtn');
+        let loadBtn=document.getElementById('loadBtn');
+        let expResult=document.getElementById('expenseResult');
+        let deleteBtn=document.getElementById('deleteBtn');
+
+        saveBtn.addEventListener('click',function(event){
+            localStorage.setItem('Expense Name',expName.value);
+            localStorage.setItem('Expense Amount',expAmount.value);
+        })
+
+        loadBtn.addEventListener('click',function(event){
+            let loadName=localStorage.getItem('Expense Name');
+            let loadAmount=localStorage.getItem('Expense Amount');
+
+            if(loadName || loadAmount)
+            {
+                expName.value=loadName;
+                expAmount.value=loadAmount;
+            }
+            else
+            {
+                expResult.textContent='Expense is loaded.'
+            }
+        })
+
+        deleteBtn.addEventListener('click',function(event){
+            localStorage.removeItem('loadName');
+            localStorage.removeItem('loadAmount');
+            expName.value='';
+            expAmount.value='';
+
+            expResult.textContent='Expense deleted successfully!';
+        })
+    </script>
+</body>
+</html>
