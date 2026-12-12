@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interactive Desktop</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .desktop {
+            width: 800px;
+            height: 500px;
+            margin: 30px auto;
+            background: #334155;
+            border: 3px solid #64748b;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .window {
+            width: 350px;
+            background: white;
+            color: #1e293b;
+            border-radius: 10px;
+            position: absolute;
+            left: 100px;
+            top: 80px;
+            overflow: hidden;
+        }
+
+        .title-bar {
+            background: #2563eb;
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            cursor: grab;
+            user-select: none;
+        }
+
+        .window-content {
+            padding: 25px;
+            min-height: 150px;
+        }
+
+        .information {
+            max-width: 800px;
+            margin: auto;
+            padding: 15px;
+            background: #1e293b;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Interactive Desktop</h1>
+
+    <p>Drag the window using its blue title bar.</p>
+
+    <div class="desktop" id="desktop">
+
+        <div class="window" id="window">
+
+            <div class="title-bar" id="titleBar">
+                My Window
+            </div>
+
+            <div class="window-content">
+                <h2>Welcome!</h2>
+                <p>This is a movable desktop window.</p>
+                <p>Try moving it around.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="information">
+
+        <p id="mousePosition">Mouse: X: 0 | Y: 0</p>
+
+        <p id="windowPosition">Window: Left 100px | Top 80px</p>
+
+        <p id="status">Status: Not dragging</p>
+
+        <p>Keyboard Controls: R = Reset | Escape = Stop Dragging</p>
+
+    </div>
+
+    <script>
+        const desktop = document.getElementById("desktop");
+        const windowBox = document.getElementById("window");
+        const titleBar = document.getElementById("titleBar");
+
+        const mousePosition = document.getElementById("mousePosition");
+        const windowPosition = document.getElementById("windowPosition");
+        const status = document.getElementById("status");
+
+        let isDragging = false;
+
+        let grabX = 0;
+        let grabY = 0;
+
+        const initialLeft = 100;
+        const initialTop = 80;
+
+        titleBar.addEventListener("mousedown", function(event) {
+
+            isDragging = true;
+
+            grabX = event.offsetX;
+            grabY = event.offsetY;
+
+            status.textContent = "Status: Dragging";
+
+        });
+
+        desktop.addEventListener("mousemove", function(event) {
+
+            const rect = desktop.getBoundingClientRect();
+
+            const mouseX = Math.round(event.clientX - rect.left - desktop.clientLeft);
+            const mouseY = Math.round(event.clientY - rect.top - desktop.clientTop);
+
+            mousePosition.textContent = `Mouse: X: ${mouseX} | Y: ${mouseY}`;
+
+            if (isDragging) {
+
+                let left = mouseX - grabX;
+                let top = mouseY - grabY;
+
+                const maxLeft = desktop.clientWidth - windowBox.offsetWidth;
+                const maxTop = desktop.clientHeight - windowBox.offsetHeight;
+
+                left = Math.max(0, Math.min(left, maxLeft));
+                top = Math.max(0, Math.min(top, maxTop));
+
+                windowBox.style.left = left + "px";
+                windowBox.style.top = top + "px";
+
+                windowPosition.textContent =
+                `Window: Left ${left}px | Top ${top}px`;
+            }
+
+        });
+
+        document.addEventListener("mouseup", function() {
+
+            if (isDragging) {
+                isDragging = false;
+                status.textContent = "Status: Not dragging";
+            }
+
+        });
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+
+                isDragging = false;
+                status.textContent = "Status: Not dragging";
+
+            }
+
+            if (event.key.toLowerCase() === "r") {
+
+                isDragging = false;
+
+                windowBox.style.left = initialLeft + "px";
+                windowBox.style.top = initialTop + "px";
+
+                windowPosition.textContent =
+                    `Window: Left ${initialLeft}px | Top ${initialTop}px`;
+
+                status.textContent = "Status: Not dragging";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

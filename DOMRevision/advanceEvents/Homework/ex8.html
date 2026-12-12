@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bounded Drag Playground</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .playground {
+            width: 700px;
+            height: 400px;
+            margin: 30px auto;
+            background: #e0f2fe;
+            border: 3px solid #0284c7;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .box {
+            width: 100px;
+            height: 100px;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            position: absolute;
+            left: 100px;
+            top: 100px;
+            cursor: grab;
+            user-select: none;
+        }
+
+        .information {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Bounded Drag Playground</h1>
+
+    <p>Drag the box, but do not allow it to leave the playground.</p>
+
+    <div class="playground" id="playground">
+
+        <div class="box" id="box">
+            Drag Me
+        </div>
+
+    </div>
+
+    <div class="information">
+
+        <p id="position">Left: 100px | Top: 100px</p>
+
+        <p id="status">Status: Not dragging</p>
+
+    </div>
+
+    <script>
+        const playground = document.getElementById("playground");
+        const box = document.getElementById("box");
+
+        const position = document.getElementById("position");
+        const status = document.getElementById("status");
+
+        let isDragging = false;
+
+        let grabX = 0;
+        let grabY = 0;
+
+        box.addEventListener("mousedown", function(event) {
+
+            isDragging = true;
+
+            grabX = event.offsetX;
+            grabY = event.offsetY;
+
+            status.textContent = "Status: Dragging";
+
+        });
+
+        playground.addEventListener("mousemove", function(event) {
+
+            if (isDragging) {
+
+                const rect = playground.getBoundingClientRect();
+
+                let left = event.clientX - rect.left - playground.clientLeft - grabX;
+                let top = event.clientY - rect.top - playground.clientTop - grabY;
+
+                const maxLeft = playground.clientWidth - box.offsetWidth;
+                const maxTop = playground.clientHeight - box.offsetHeight;
+
+                left = Math.max(0, Math.min(left, maxLeft));
+                top = Math.max(0, Math.min(top, maxTop));
+
+                box.style.left = left + "px";
+                box.style.top = top + "px";
+
+                position.textContent = `Left: ${left}px | Top: ${top}px`;
+
+            }
+
+        });
+
+        document.addEventListener("mouseup", function() {
+
+            if (isDragging) {
+
+                isDragging = false;
+
+                status.textContent = "Status: Not dragging";
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>

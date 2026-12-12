@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Multiple Draggable Boxes</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8fafc;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .playground {
+            width: 750px;
+            height: 450px;
+            margin: 30px auto;
+            background: white;
+            border: 3px solid #94a3b8;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .box {
+            width: 110px;
+            height: 110px;
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            cursor: grab;
+            user-select: none;
+        }
+
+        #box1 {
+            background: #2563eb;
+            left: 50px;
+            top: 50px;
+        }
+
+        #box2 {
+            background: #dc2626;
+            left: 300px;
+            top: 180px;
+        }
+
+        .information {
+            max-width: 750px;
+            margin: auto;
+            padding: 15px;
+            background: #e2e8f0;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Multiple Draggable Boxes</h1>
+
+    <p>Move the blue and red boxes independently.</p>
+
+    <div class="playground" id="playground">
+
+        <div class="box" id="box1">Box 1</div>
+
+        <div class="box" id="box2">Box 2</div>
+
+    </div>
+
+    <div class="information">
+
+        <p id="activeBox">Currently Dragging: None</p>
+
+        <p id="box1Position">Box 1: Left 50px | Top 50px</p>
+
+        <p id="box2Position">Box 2: Left 300px | Top 180px</p>
+
+    </div>
+
+    <script>
+        const playground = document.getElementById("playground");
+
+        const box1 = document.getElementById("box1");
+        const box2 = document.getElementById("box2");
+
+        const activeBox = document.getElementById("activeBox");
+        const box1Position = document.getElementById("box1Position");
+        const box2Position = document.getElementById("box2Position");
+
+        let selectedBox = null;
+
+        let grabX = 0;
+        let grabY = 0;
+
+        box1.addEventListener("mousedown", startDragging);
+        box2.addEventListener("mousedown", startDragging);
+
+        function startDragging(event) {
+            selectedBox = event.target;
+
+            grabX = event.offsetX;
+            grabY = event.offsetY;
+
+            activeBox.textContent = "Currently Dragging: " + selectedBox.textContent;
+        }
+
+        playground.addEventListener("mousemove", function(event) {
+
+            if (selectedBox !== null) {
+
+                const rect = playground.getBoundingClientRect();
+
+                let left = event.clientX - rect.left - playground.clientLeft - grabX;
+                let top = event.clientY - rect.top - playground.clientTop - grabY;
+
+                left = Math.max(0, Math.min(left, playground.clientWidth - selectedBox.offsetWidth));
+                top = Math.max(0, Math.min(top, playground.clientHeight - selectedBox.offsetHeight));
+
+                selectedBox.style.left = left + "px";
+                selectedBox.style.top = top + "px";
+
+                if (selectedBox.id === "box1") {
+                    box1Position.textContent = `Box 1: Left ${left}px | Top ${top}px`;
+                } 
+                else if (selectedBox.id === "box2") {
+                    box2Position.textContent = `Box 2: Left ${left}px | Top ${top}px`;
+                }
+            }
+        });
+
+        document.addEventListener("mouseup", function() {
+
+            if (selectedBox !== null) {
+                selectedBox = null;
+                activeBox.textContent = "Currently Dragging: None";
+            }
+
+        });
+    </script>
+
+</body>
+</html>
