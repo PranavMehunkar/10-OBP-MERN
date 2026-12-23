@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Refactored Food Ordering System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0fdf4;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            max-width: 550px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        #orderStatus {
+            margin-top: 20px;
+        }
+
+        .step {
+            background: #dcfce7;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #15803d;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Food Ordering System</h2>
+
+        <button id="orderBtn">Place Food Order</button>
+
+        <div id="orderStatus"></div>
+    </div>
+
+    <script>
+        const orderStatus = document.getElementById("orderStatus");
+        const orderBtn = document.getElementById("orderBtn");
+
+        function confirmOrder(callback) {
+
+            orderStatus.innerHTML +=
+                '<div class="step">Order confirmed successfully!</div>';
+
+            setTimeout(callback, 1000);
+        }
+
+        function prepareFood(callback) {
+
+            orderStatus.innerHTML +=
+                '<div class="step">Food is being prepared...</div>';
+
+            setTimeout(callback, 2000);
+        }
+
+        function assignDeliveryPartner(callback) {
+
+            orderStatus.innerHTML +=
+                '<div class="step">Delivery partner assigned!</div>';
+
+            setTimeout(callback, 1500);
+        }
+
+        function deliverFood() {
+
+            orderStatus.innerHTML +=
+                '<div class="step">Food delivered successfully!</div>';
+
+            orderBtn.disabled = false;
+        }
+
+        function placeOrder() {
+
+            orderStatus.innerHTML = "";
+            orderBtn.disabled = true;
+
+            confirmOrder(
+                function () {
+                    prepareFood(
+                        function () {
+                            assignDeliveryPartner(deliverFood);
+                        }
+                    );
+                }
+            );
+        }
+
+        orderBtn.addEventListener("click", placeOrder);
+
+    </script>
+
+</body>
+</html>
