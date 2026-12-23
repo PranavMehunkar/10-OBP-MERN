@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Booking Refactored</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #ecfdf5;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            max-width: 550px;
+            padding: 25px;
+            margin: auto;
+            border-radius: 12px;
+        }
+
+        .step {
+            background: #d1fae5;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Movie Ticket Booking</h2>
+
+        <button id="bookBtn">Book Tickets</button>
+
+        <div id="bookingStatus"></div>
+    </div>
+
+    <script>
+        let book=document.getElementById('bookBtn');
+        let status=document.getElementById('bookingStatus');
+
+        function seatAvailable(){
+            console.log("Checking seat availability...");
+            setTimeout(function(){
+                console.log("Seat is available");
+                status.textContent="Seat is available"
+                processPayment();
+            },2000)
+        }
+
+        function processPayment(){
+            console.log("Processing payment...")
+            setTimeout(function(){
+                console.log("Payment is completed");
+                status.textContent="Payment is completed"
+                generateTicket();
+            },2000)
+        }
+
+        function generateTicket(){
+            console.log("Generating ticket...")
+            setTimeout(function(){
+                console.log("Ticket is generated");
+                status.textContent="Ticket is generated"
+                confirmMessage();
+            },2000)
+        }
+
+        function confirmMessage(){
+            console.log("Sending confirmation...")
+            setTimeout(function(){
+                console.log("Seat is confirmed");
+                status.textContent="Seat is confirmed"
+            },2000)
+        }
+
+        book.addEventListener('click',function(event){
+            seatAvailable();
+        })
+    </script>
+</body>
+</html>
