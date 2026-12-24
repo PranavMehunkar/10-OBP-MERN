@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Traffic Signal</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f1f5f9;
+            padding: 40px;
+        }
+
+        .signal {
+            background: #222;
+            padding: 20px;
+            width: 90px;
+            margin: 20px auto;
+            border-radius: 15px;
+        }
+
+        .light {
+            height: 55px;
+            width: 55px;
+            border-radius: 50%;
+            background: #555;
+            margin: 12px auto;
+        }
+
+        .red.active { background: red; }
+        .yellow.active { background: yellow; }
+        .green.active { background: limegreen; }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Traffic Signal Simulator</h2>
+
+    <div class="signal">
+        <div id="red" class="light red"></div>
+        <div id="yellow" class="light yellow"></div>
+        <div id="green" class="light green"></div>
+    </div>
+
+    <button id="startBtn">Start</button>
+    <button id="stopBtn">Stop</button>
+
+    <script>
+        let red=document.getElementById('red');
+        let yellow=document.getElementById('yellow');
+        let green=document.getElementById('green');
+        let stbtn=document.getElementById('startBtn');
+        let interval=null;
+        let currentLight=0;
+        let stobtn=document.getElementById('stopBtn');
+
+        let lights=[red,yellow,green];
+
+        let durations=[5000,2000,5000];
+
+        function changeLight() {
+            lights.forEach(light=>{
+                light.classList.remove("active");
+            });
+
+            lights[currentLight].classList.add("active");
+
+            currentLight=(currentLight+1)%lights.length;
+            
+            interval=setTimeout(changeLight,durations[(currentLight+2)%3]);
+        }
+
+        stbtn.addEventListener('click',function(event){
+            if(interval!==null) {
+                return;
+            }
+            currentLight=0;
+            changeLight();
+        })
+
+        stobtn.addEventListener('click',function(event){
+            if(interval){
+                clearInterval(interval);
+                interval=null;
+            }
+        });
+    </script>
+</body>
+</html>

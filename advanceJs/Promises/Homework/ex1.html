@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Electricity Bill Payment</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        input {
+            display: block;
+            width: 90%;
+            padding: 12px;
+            margin: 12px 0;
+        }
+
+        button {
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+
+        #status {
+            padding: 15px;
+            margin-top: 20px;
+            background: #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Electricity Bill Payment</h2>
+
+        <input
+            type="text"
+            id="consumer"
+            placeholder="Consumer Number"
+        >
+
+        <input
+            type="number"
+            id="amount"
+            placeholder="Bill Amount"
+        >
+
+        <button id="payBtn">Pay Bill</button>
+
+        <div id="status">Waiting for payment...</div>
+    </div>
+
+    <script>
+        let consumer=document.getElementById('consumer');
+        let amount=document.getElementById('amount');
+        let paybtn=document.getElementById('payBtn');
+        let status=document.getElementById('status');
+
+        function payElectricityBill(amount){
+            let pro=new Promise((resolve,reject)=>{
+                setTimeout(function(){
+                    if(amount>0){
+                        console.log("resolved")
+                        resolve("Payment is confirmed")
+                    }
+                    else{
+                        console.log("rejected")
+                        reject("Amount is less than or equal to 0")
+                    }
+                },3000)
+            })
+            return pro;
+        }
+
+        paybtn.addEventListener('click',function(event){
+            status.textContent="Processing your payment...";
+            let consumerNum=consumer.value.trim();
+            let paymentAmount=Number(amount.value);
+            payElectricityBill(paymentAmount);
+            status.innerHTML=`Consumer number is ${consumerNum} & Bill amount is ${paymentAmount}`;
+        })
+    </script>
+</body>
+</html>
