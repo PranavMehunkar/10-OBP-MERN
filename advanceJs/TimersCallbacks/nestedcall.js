@@ -1,37 +1,38 @@
-function getUser(callback) {
+function promisify(originalFunction) {
+    return function(...args) {
+        return new Promise((resolve, reject) => {
+            originalFunction(...args, (error, result) => {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(result);
+                }
+            });
 
+        });
+    };
+
+}
+
+function getUser(a,b,callback) {
     setTimeout(() => {
         console.log("User details fetched");
-
-        callback();
+        let isError=true;
+        if(isError)
+            callback("This is an error",null);
+        else
+            callback(null,[a,b]);
     }, 1000);
-
 }
 
-function getOrders(callback) {
+let promiseGetuser=promisify(getUser);
+console.log(promiseGetuser);
 
-    setTimeout(() => {
-        console.log("Orders fetched");
+promiseGetuser(2,3)
+.then((result)=>{
+    console.log(result);
+})
+.catch((error)=>{
+    console.log(error);
+})
 
-        callback();
-    }, 1000);
-
-}
-
-function getOrderDetails() {
-
-    setTimeout(() => {
-        console.log("Order details fetched");
-    }, 1000);
-
-}
-
-getUser(() => {
-
-    getOrders(() => {
-
-        getOrderDetails();
-
-    });
-
-});
