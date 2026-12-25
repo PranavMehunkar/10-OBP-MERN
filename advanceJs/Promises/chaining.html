@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Admission</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0fdf4;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        .step {
+            padding: 12px;
+            margin: 10px 0;
+            background: #dcfce7;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>College Admission Portal</h2>
+        <button id="admissionBtn">Start Admission Process</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function verifyDocuments()
+        {
+            return new Promise((resolve,reject)=>{
+                setTimeout(
+                    function(){
+                        reject("Doc. verification failed");
+                    },2000);
+            })
+        }
+
+        function verifyFees(PrevRes)
+        {
+            res.textContent=PrevRes;
+            console.log(PrevRes);
+            return new Promise((resolve,reject)=>{
+                setTimeout(
+                    function(){
+                        resolve("Fee verification passed");
+                    },4000);
+            })
+        }
+
+        function generateAdmissionId(PrevRes)
+        {
+            res.textContent=PrevRes;
+            console.log(PrevRes);
+            return 200;
+        }
+
+        let btn=document.getElementById('admissionBtn');
+        let res=document.getElementById('result');
+
+        btn.addEventListener('click',function(event){
+            verifyDocuments()
+            .then(verifyFees)
+            .then(generateAdmissionId)
+            .then((id)=>{
+                res.textContent=id;
+            })
+            .catch(
+                (error)=>{
+                    console.log('This is error handling',error);
+                }
+            )
+        })
+
+    </script>
+</body>
+</html>

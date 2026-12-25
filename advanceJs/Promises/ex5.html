@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>File Upload Simulator</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #faf5ff;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            background: white;
+            padding: 30px;
+            margin: auto;
+            border-radius: 12px;
+        }
+
+        input {
+            margin: 20px 0;
+            display: block;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #7c3aed;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #status {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f3e8ff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>File Upload System</h2>
+
+        <input type="file" id="fileInput">
+
+        <button id="uploadBtn">Upload File</button>
+
+        <div id="status"></div>
+    </div>
+
+    <script>
+        function uploadFile(file) {
+
+            return new Promise((resolve, reject) => {
+
+                setTimeout(() => {
+
+                    if (!file) {
+                        reject("Please select a file first!");
+                    } 
+                    else {
+                        resolve("File uploaded successfully: " + file.name);
+                    }
+
+                }, 2000);
+
+            });
+
+        }
+
+        function processFile(file) {
+
+            return new Promise((resolve, reject) => {
+
+                setTimeout(() => {
+
+                    if (file) {
+                        resolve("File processed successfully: " + file.name);
+                    } 
+                    else {
+                        reject("File processing failed!");
+                    }
+
+                }, 2000);
+
+            });
+
+        }
+
+
+        document.getElementById("uploadBtn").addEventListener("click", function() {
+
+            const file = document.getElementById("fileInput").files[0];
+
+            const status = document.getElementById("status");
+
+            status.innerHTML = `
+                <p>Upload Status: Uploading...</p>
+                <p>Processing Status: Waiting...</p>
+            `;
+
+
+            uploadFile(file)
+
+                .then((uploadMessage) => {
+
+                    status.innerHTML = `
+                        <p>Upload Status: ${uploadMessage}</p>
+                        <p>Processing Status: Processing...</p>
+                    `;
+
+                    return processFile(file);
+
+                })
+
+                .then((processMessage) => {
+
+                    status.innerHTML += `
+                        <p>Processing Status: ${processMessage}</p>
+                    `;
+
+                })
+
+                .catch((error) => {
+
+                    status.innerHTML += `
+                        <p style="color:red;">Error: ${error}</p>
+                    `;
+
+                })
+
+                .finally(() => {
+
+                    status.innerHTML += `
+                        <p><strong>Upload operation completed!</strong></p>
+                    `;
+
+                });
+
+        });
+
+    </script>
+</body>
+</html>

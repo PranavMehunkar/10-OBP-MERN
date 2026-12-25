@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Callback to Promise</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f8fafc;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 450px;
+            background: white;
+            padding: 25px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+
+        #userDetails {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e0f2fe;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>User Information</h2>
+
+        <button id="fetchBtn">Get User Details</button>
+
+        <div id="userDetails"></div>
+    </div>
+
+    <script>
+        function getUserData(callback) {
+
+            setTimeout(() => {
+
+                const user = {
+                    name: "Rahul Sharma",
+                    age: 22,
+                    email: "rahul@gmail.com",
+                    city: "Pune"
+                };
+
+                const error = null;
+
+                callback(error, user);
+
+            }, 2000);
+        }
+
+
+        function getUserDataPromise() {
+
+            return new Promise((resolve, reject) => {
+
+                getUserData((error, userData) => {
+
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(userData);
+                    }
+
+                });
+
+            });
+
+        }
+
+
+        document.getElementById("fetchBtn").addEventListener("click", function() {
+
+            const output = document.getElementById("userDetails");
+
+            output.innerHTML = "Loading user details...";
+
+            getUserDataPromise()
+
+                .then((user) => {
+
+                    output.innerHTML = `
+                        <h3>User Details</h3>
+                        <p><strong>Name:</strong> ${user.name}</p>
+                        <p><strong>Age:</strong> ${user.age}</p>
+                        <p><strong>Email:</strong> ${user.email}</p>
+                        <p><strong>City:</strong> ${user.city}</p>
+                    `;
+
+                })
+
+                .catch((error) => {
+
+                    output.innerHTML = "Error: " + error;
+
+                });
+
+        });
+
+    </script>
+</body>
+</html>
