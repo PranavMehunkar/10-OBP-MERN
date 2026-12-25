@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Reset</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #fefce8;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 420px;
+            background: white;
+            padding: 30px;
+            margin: auto;
+            border-radius: 12px;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 15px 0;
+        }
+
+        button {
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+
+        #status {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fef9c3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Reset Password</h2>
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter registered email"
+        >
+
+        <button id="resetBtn">Send Reset Link</button>
+
+        <div id="status"></div>
+    </div>
+
+    <script>
+        let status=document.getElementById('status');
+
+        function sendResetLink(email){
+            return new Promise((resolve,reject)=>{
+                setTimeout(function()
+                {
+                    if(email==="student@example.com")
+                        resolve("Email has matched");
+                    else
+                        reject("Email does not match")
+                })
+            })     
+        }
+
+        let emailInp=document.getElementById('email');
+        let reset=document.getElementById('resetBtn');
+       
+        reset.addEventListener('click',function(event){
+            let email=emailInp.value;
+            reset.disabled=true;
+            sendResetLink(email)
+            .then((result)=>{
+                console.log(result);
+            })
+            .catch((error)=>{
+                console.log(error);
+            })
+            .finally(()=>{
+                console.log("Password reset request completed!");
+                status.textContent="Password reset request completed!";
+                reset.disabled=false;
+            })
+        })
+    </script>
+</body>
+</html>

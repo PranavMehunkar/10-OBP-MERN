@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Recommendation</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f3ff;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .result {
+            padding: 15px;
+            margin: 12px 0;
+            background: #ede9fe;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Movie Recommendation System</h2>
+
+        <button id="recommendBtn">Recommend Movies</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function getUserPreferences() {
+
+            return new Promise((resolve, reject) => {
+
+                setTimeout(() => {
+
+                    const genre = "Action";
+
+                    resolve(genre);
+
+                }, 2000);
+
+            });
+
+        }
+
+
+        function findMovies(genre) {
+
+            return new Promise((resolve, reject) => {
+
+                setTimeout(() => {
+
+                    const movies = [
+                        "Avengers: Endgame",
+                        "John Wick",
+                        "Mission Impossible"
+                    ];
+
+                    resolve(movies);
+
+                }, 2000);
+
+            });
+
+        }
+
+
+        function selectMovie(movies) {
+
+            return new Promise((resolve, reject) => {
+
+                setTimeout(() => {
+
+                    const selectedMovie = movies[0];
+
+                    resolve(selectedMovie);
+
+                }, 2000);
+
+            });
+
+        }
+
+
+        document.getElementById("recommendBtn").addEventListener("click", function() {
+
+            const result = document.getElementById("result");
+
+            result.innerHTML = "<p>Finding your movie preferences...</p>";
+
+            this.disabled = true;
+
+
+            getUserPreferences()
+
+                .then((genre) => {
+
+                    result.innerHTML = `
+                        <div class="result">
+                            <strong>Preferred Genre:</strong> ${genre}
+                        </div>
+                    `;
+
+                    return findMovies(genre);
+
+                })
+
+                .then((movies) => {
+
+                    result.innerHTML += `
+                        <div class="result">
+                            <strong>Recommended Movies:</strong>
+                            <ul>
+                                ${movies.map(movie => `<li>${movie}</li>`).join("")}
+                            </ul>
+                        </div>
+                    `;
+
+                    return selectMovie(movies);
+
+                })
+
+                .then((selectedMovie) => {
+
+                    result.innerHTML += `
+                        <div class="result">
+                            <strong>Selected Movie:</strong>
+                            <h3>${selectedMovie}</h3>
+                        </div>
+                    `;
+
+                })
+
+                .catch((error) => {
+
+                    result.innerHTML += `
+                        <p style="color:red;">Error: ${error}</p>
+                    `;
+
+                })
+
+                .finally(() => {
+
+                    document.getElementById("recommendBtn").disabled = false;
+
+                });
+
+        });
+
+    </script>
+</body>
+</html>

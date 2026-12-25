@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Information</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #ecfeff;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 450px;
+            background: white;
+            padding: 25px;
+            margin: auto;
+            border-radius: 12px;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 15px 0;
+        }
+
+        button {
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+
+        #weather {
+            margin-top: 20px;
+            padding: 15px;
+            background: #cffafe;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Weather Information</h2>
+
+        <input
+            type="text"
+            id="city"
+            placeholder="Enter city name"
+        >
+
+        <button id="searchBtn">Get Weather</button>
+
+        <div id="weather"></div>
+    </div>
+
+    <script>
+        function getWeather(callback){
+            return new Promise((resolve,reject)=>{
+                setTimeout(function(){
+                    let city={
+                        name:"Pune"
+                    }
+                    let error=null;
+                    callback(error,city);
+                },2000)
+            })
+        }
+
+        function getWeatherPromise(callback){
+            return new Promise((resolve,reject)=>{
+                getWeather((error,cityData)=>{
+                    if(error) {
+                        reject(error)
+                    } else {
+                        resolve(cityData)
+                    }  
+                })
+            })
+        }
+        
+        let btn=document.getElementById("searchBtn");
+        let para=document.getElementById("weather");
+
+        btn.addEventListener('click',function(event){
+            getWeatherPromise()
+            .then((city)=>{
+                para.innerHTML=
+                `${city.name} city has cold weather`;
+            })
+            .catch((error)=>{
+                console.log(error)
+            })
+        })
+
+    </script>
+</body>
+</html>

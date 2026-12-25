@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Processing</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0fdf4;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            background: white;
+            padding: 25px;
+            margin: auto;
+            border-radius: 12px;
+        }
+
+        .step {
+            padding: 12px;
+            margin: 10px 0;
+            background: #dcfce7;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+
+        #status {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Shopping Order Tracker</h2>
+
+        <button id="orderBtn">Place Order</button>
+
+        <div id="status"></div>
+    </div>
+
+    <script>
+        let status=document.getElementById("status");
+
+        function placeOrder() {
+            return new Promise((resolve,reject)=>{
+                setTimeout(function(){
+                    resolve("Order is placed with order ID")
+                    status.textContent="Order is placed with order ID";
+                })
+            },2000)
+        }
+
+        function processPayment(PrevRes) {
+            return new Promise((resolve,reject)=>{
+                setTimeout(function(){
+                    resolve("Payment is confirmed")
+                    status.textContent="Payment is confirmed";
+                },2000)
+            })
+        }
+
+        function packOrder(PrevRes) {
+            return new Promise((resolve,reject)=>{
+                setTimeout(function(){
+                    resolve("Packing is confirmed")
+                    status.textContent="Packing is confirmed";
+                },2000)
+            })
+        }
+
+        function shipOrder(PrevRes) {
+            return new Promise((resolve,reject)=>{
+                setTimeout(function(){
+                    resolve("Order is shipped")
+                    status.textContent="Order is shipped";
+                })
+            })
+        }
+
+        let btn=document.getElementById("orderBtn");
+
+        btn.addEventListener('click',function(event){
+            placeOrder()
+            .then(processPayment)
+            .then(packOrder)
+            .then(shipOrder)
+            .catch((error)=>{
+                console.log(error);
+            })
+        })
+    </script>
+</body>
+</html>

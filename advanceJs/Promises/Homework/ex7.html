@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Management</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #fff7ed;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 15px 0;
+        }
+
+        button {
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #ffedd5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Library Book Search</h2>
+
+        <input
+            type="text"
+            id="bookName"
+            placeholder="Enter book name"
+        >
+
+        <button id="searchBtn">Search Book</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function checkBookAvailability(bookName,callback){
+            return new Promise((resolve,reject)=>{
+                setTimeout(function(){
+                    const books = [
+                        {
+                            name: "JavaScript",
+                            author: "John Smith",
+                            price: 450,
+                            available: true
+                        },
+                        {
+                            name: "Python",
+                            author: "Mark Lutz",
+                            price: 550,
+                            available: true
+                        },
+                        {
+                            name: "HTML",
+                            author: "Jon Duckett",
+                            price: 600,
+                            available: true
+                        }
+                    ];
+
+                    const book = books.find(
+                        b => b.name.toLowerCase() === bookName.toLowerCase()
+                    );
+
+                    if(!book){
+                        callback("Book is not available",null)
+                    } else {
+                        callback(null,book)
+                    }
+                },2000)
+            })
+        }
+
+        function checkBookPromise(bookName){
+            return new Promise((resolve,reject)=>{
+                checkBookAvailability(bookName,(error,bookData)=>{
+                    if(error){
+                        reject(error)
+                    } else {
+                        resolve(bookData);
+                    }
+                })
+            })
+        }
+
+        let btn=document.getElementById("searchBtn");
+        let result=document.getElementById("result");
+         
+        btn.addEventListener('click',function(event){
+            let bookName=document.getElementById("bookName").value;
+            checkBookPromise(bookName)
+            .then((book)=>{
+                result.innerHTML=
+                    `Book is available Book name is ${book.name} Author of the book is ${book.author} Price is ${book.price}`;
+            })
+            .catch((error)=>{
+                result.innerHTML=
+                    `Book is not available`;
+            })
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Railway Booking</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eff6ff;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        input {
+            display: block;
+            width: 90%;
+            padding: 12px;
+            margin: 12px 0;
+        }
+
+        button {
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+
+        #status {
+            padding: 15px;
+            margin-top: 20px;
+            background: #dbeafe;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Railway Ticket Booking</h2>
+
+        <input
+            type="text"
+            id="passenger"
+            placeholder="Passenger Name"
+        >
+
+        <input
+            type="number"
+            id="seats"
+            placeholder="Number of Seats"
+        >
+
+        <button id="bookBtn">Book Tickets</button>
+
+        <div id="status"></div>
+    </div>
+
+    <script>
+        function checkSeatAvailability(seats) {
+
+            return new Promise((resolve, reject) => {
+
+                if (seats > 0 && seats <= 5) {
+
+                    resolve("Seats are available!");
+
+                } else {
+
+                    reject("Only 5 seats can be booked at a time!");
+
+                }
+
+            });
+
+        }
+
+
+        function makePayment() {
+
+            return new Promise((resolve, reject) => {
+
+                setTimeout(() => {
+
+                    const paymentSuccess = Math.random() > 0.3;
+
+                    if (paymentSuccess) {
+
+                        resolve("Payment successful!");
+
+                    } else {
+
+                        reject("Payment failed! Please try again.");
+
+                    }
+
+                }, 2000);
+
+            });
+
+        }
+
+
+        document.getElementById("bookBtn").addEventListener("click", function() {
+
+            const passenger = document.getElementById("passenger").value.trim();
+
+            const seats = Number(document.getElementById("seats").value);
+
+            const status = document.getElementById("status");
+
+            if (passenger === "" || !Number.isInteger(seats) || seats <= 0) {
+
+                status.innerHTML = `
+                    <p style="color:red;">
+                        Please enter a valid passenger name and seat count!
+                    </p>
+                `;
+
+                return;
+
+            }
+
+            status.innerHTML = `
+                <p>Passenger: ${passenger}</p>
+                <p>Checking seat availability...</p>
+            `;
+
+            this.disabled = true;
+
+
+            checkSeatAvailability(seats)
+
+                .then((message) => {
+
+                    status.innerHTML += `
+                        <p style="color:green;">
+                            ${message}
+                        </p>
+                        <p>Processing payment...</p>
+                    `;
+
+                    return makePayment();
+
+                })
+
+                .then((paymentMessage) => {
+
+                    status.innerHTML += `
+                        <p style="color:green;">
+                            ${paymentMessage}
+                        </p>
+
+                        <h3>Booking Confirmed!</h3>
+
+                        <p>Passenger: ${passenger}</p>
+                        <p>Seats Booked: ${seats}</p>
+                    `;
+
+                })
+
+                .catch((error) => {
+
+                    status.innerHTML += `
+                        <p style="color:red;">
+                            ${error}
+                        </p>
+
+                        <h3>Booking Failed!</h3>
+                    `;
+
+                })
+
+                .finally(() => {
+
+                    status.innerHTML += `
+                        <p><strong>Booking process completed!</strong></p>
+                    `;
+
+                    document.getElementById("bookBtn").disabled = false;
+
+                });
+
+        });
+
+    </script>
+</body>
+</html>

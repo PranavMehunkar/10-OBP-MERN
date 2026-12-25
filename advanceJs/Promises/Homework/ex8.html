@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Onboarding</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0fdf4;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        input {
+            display: block;
+            width: 90%;
+            padding: 12px;
+            margin: 12px 0;
+        }
+
+        button {
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+
+        #status {
+            margin-top: 20px;
+            padding: 15px;
+            background: #dcfce7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Employee Onboarding</h2>
+
+        <input
+            type="text"
+            id="employeeName"
+            placeholder="Employee Name"
+        >
+
+        <input
+            type="email"
+            id="employeeEmail"
+            placeholder="Employee Email"
+        >
+
+        <button id="onboardBtn">Start Onboarding</button>
+
+        <div id="status"></div>
+    </div>
+
+    <script>
+
+        // PART A
+        function verifyEmployee(name, email) {
+
+            return new Promise((resolve, reject) => {
+
+                setTimeout(() => {
+
+                    if (name.trim() === "" || email.trim() === "") {
+
+                        reject("Employee name and email are required!");
+
+                    }
+                    else {
+
+                        const employee = {
+                            name: name,
+                            email: email
+                        };
+
+                        resolve(employee);
+
+                    }
+
+                }, 2000);
+
+            });
+
+        }
+
+
+        // PART B
+        function verifyDocuments(employee, callback) {
+
+            setTimeout(() => {
+
+                const documents = {
+                    aadhar: true,
+                    pan: true,
+                    resume: true
+                };
+
+                if (!documents.aadhar || !documents.pan || !documents.resume) {
+
+                    callback("Document verification failed!", null);
+
+                }
+                else {
+
+                    callback(null, {
+                        message: "All documents verified successfully!",
+                        employee: employee
+                    });
+
+                }
+
+            }, 2000);
+
+        }
+
+
+        // PART C
+        function verifyDocumentsPromise(employee) {
+
+            return new Promise((resolve, reject) => {
+
+                verifyDocuments(employee, (error, documentData) => {
+
+                    if (error) {
+
+                        reject(error);
+
+                    }
+                    else {
+
+                        resolve(documentData);
+
+                    }
+
+                });
+
+            });
+
+        }
+
+
+        // PART D 
+        function completeOnboarding(employee) {
+
+            return new Promise((resolve, reject) => {
+
+                setTimeout(() => {
+
+                    resolve(
+                        "Employee onboarding completed successfully!"
+                    );
+
+                }, 2000);
+
+            });
+
+        }
+
+
+        
+        document.getElementById("onboardBtn").addEventListener("click", function() {
+
+            const name = document.getElementById("employeeName").value.trim();
+
+            const email = document.getElementById("employeeEmail").value.trim();
+
+            const status = document.getElementById("status");
+
+            if (name === "" || email === "") {
+
+                status.innerHTML = `
+                    <p style="color:red;">
+                        Please enter employee name and email!
+                    </p>
+                `;
+
+                return;
+
+            }
+
+            status.innerHTML = "<p>Verifying employee details...</p>";
+
+            this.disabled = true;
+
+
+            
+            verifyEmployee(name, email)
+
+                .then((employee) => {
+
+                    status.innerHTML += `
+                        <p style="color:green;">
+                            Employee verified successfully!
+                        </p>
+                        <p>Employee: ${employee.name}</p>
+                        <p>Email: ${employee.email}</p>
+                        <p>Verifying documents...</p>
+                    `;
+
+                    return verifyDocumentsPromise(employee);
+
+                })
+
+                .then((documentData) => {
+
+                    status.innerHTML += `
+                        <p style="color:green;">
+                            ${documentData.message}
+                        </p>
+                        <p>Completing onboarding...</p>
+                    `;
+
+                    return completeOnboarding(documentData.employee);
+
+                })
+
+                .then((message) => {
+
+                    status.innerHTML += `
+                        <h3 style="color:green;">
+                            ${message}
+                        </h3>
+                        <p>Employee: ${name}</p>
+                        <p>Email: ${email}</p>
+                        <strong>Onboarding Status: Successful</strong>
+                    `;
+
+                })
+
+                .catch((error) => {
+
+                    status.innerHTML += `
+                        <h3 style="color:red;">
+                            Onboarding Failed!
+                        </h3>
+                        <p>${error}</p>
+                    `;
+
+                })
+
+                .finally(() => {
+
+                    status.innerHTML += `
+                        <p><strong>
+                            Onboarding process finished!
+                        </strong></p>
+                    `;
+
+                    document.getElementById("onboardBtn").disabled = false;
+
+                });
+
+        });
+
+    </script>
+</body>
+</html>
