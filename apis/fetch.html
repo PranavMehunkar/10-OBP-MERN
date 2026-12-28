@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Directory</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .users {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .user-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+
+        #status {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>User Directory</h2>
+
+        <button id="loadBtn">Load Users</button>
+
+        <p id="status"></p>
+
+        <div class="users" id="users"></div>
+    </div>
+
+    <script>
+        let status=document.getElementById('status');
+        let par=document.getElementById('users');
+
+        function getUser()
+        {
+            status.innerText="Loading users...";
+            let url="https://jsonplaceholder.typicode.com/users";
+            fetch(url).then(
+                (response)=>{
+                    return (response.json());
+                }
+            )
+            .then(
+                (users)=>{
+                    console.log(users);
+
+                    for(let x of users)
+                    {
+                        let e=document.createElement('h1');
+                        e.textContent=x.name;
+                        par.appendChild(e);
+
+                        console.log(x.name,
+                        x.email,
+                        x.address.city)
+                    }
+                }    
+            )
+            .catch((error)=>{console.log(error)})
+        }
+
+        let btn=document.getElementById("loadBtn");
+        btn.addEventListener('click',function(event){
+            console.log("button clicked");
+            getUser();
+        })
+    </script>
+</body>
+</html>

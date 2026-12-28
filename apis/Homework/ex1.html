@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Random User Generator</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eff6ff;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 450px;
+            background: white;
+            padding: 30px;
+            margin: auto;
+            border-radius: 12px;
+        }
+
+        .profile {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+
+        .profile img {
+            width: 120px;
+            border-radius: 50%;
+        }
+
+        button {
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Random User Generator</h2>
+
+        <button id="generateBtn">Generate User</button>
+
+        <p id="status"></p>
+
+        <div class="profile" id="profile"></div>
+    </div>
+
+    <script>
+        let btn=document.getElementById("generateBtn");
+        let status=document.getElementById("status");
+        let profile=document.getElementById("profile");
+
+        function generateUser(){
+            profile.innerHTML="";
+            status.innerText="Loading user details..";
+
+            let url="https://randomuser.me/api/";
+            fetch(url).then(
+                (response)=>{
+                    return (response.json());
+                }
+            )
+            .then(data =>{
+                    let user=data.results[0];
+                    let fullName=user.name.first+" "+user.name.last;
+                    let email=user.email;
+                    let phone=user.phone;
+                    let country=user.location.country;
+                    let picture=user.picture.large;
+
+                    profile.innerHTML = `
+                        <img src="${picture}" alt="User Profile">
+                        
+                        <h3>${fullName}</h3>
+
+                        <p><strong>Email:</strong> ${email}</p>
+
+                        <p><strong>Phone:</strong> ${phone}</p>
+
+                        <p><strong>Country:</strong> ${country}</p>
+                    `;
+                    })
+                    .catch((error)=>{
+                        console.log(error);
+                    })
+                }
+
+        btn.addEventListener('click',function(event){
+            generateUser();
+        })
+    </script>
+</body>
+</html>
