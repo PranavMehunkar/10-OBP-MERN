@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recipe Finder</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #fff7ed;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input {
+            padding: 12px;
+            width: 70%;
+        }
+
+        button {
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+
+        .recipes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .recipe {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .recipe img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Recipe Finder</h2>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search for a recipe..."
+            >
+
+            <button id="searchBtn">Search</button>
+        </div>
+
+        <p id="status"></p>
+
+        <div class="recipes" id="recipes"></div>
+    </div>
+
+    <script>
+        let btn=document.getElementById('searchBtn');
+        let search=document.getElementById('searchInput');
+        let status=document.getElementById('status');
+        let recipes=document.getElementById('recipes');
+
+        function getrecipes(){
+            let dish = searchInput.value.trim();
+            
+            recipes.innerHTML="";
+            status.textContent="Data is loading";
+
+            let url=`https://dummyjson.com/recipes/search?q=${encodeURIComponent(dish)}`;
+            fetch(url)
+            .then(
+                (response)=>{
+                    if(!response.ok)
+                    throw new Error("Error from api");
+                    return response.json();
+                }
+            )
+            .then((data)=>{
+                if(data.recipes.length===0){
+                    status.textContent="No recipes found";
+                    return;
+                }
+                searchRecipeinUi(data.recipes);
+            })
+            
+            .catch((error)=>{
+                console.log(error);
+            })
+        }
+        
+        function searchRecipeinUi(recipeList){
+            recipes.innerHTML="";
+
+            for(let i=0;i<recipeList.length;i++){
+                let name=recipeList[i].name;
+                let image=recipeList[i].image;
+                let prepTime=recipeList[i].prepTimeMinutes;
+                let cookTime=recipeList[i].cookTimeMinutes;
+                let rating=recipeList[i].rating;
+                let ingredients=recipeList[i].ingredients;
+
+                let el=document.createElement('div');
+                el.innerHTML=`
+                    <h3>${name}</h3>
+                    <img src="${image}" alt="${name}">
+                    <p>Preparation Time: ${prepTime}</p>
+                    <p>Cooking Time: ${cookTime}</p>
+                    <h4>Rating: ${rating}</h4>
+                    <p>Ingredients: ${ingredients}</p>
+                `;
+                recipes.appendChild(el);
+            }
+        }
+
+        btn.addEventListener("click",function(event){
+            getrecipes();
+        })
+
+        search.addEventListener("keydown",function(event){
+            getrecipes();
+        })
+        
+    </script>
+</body>
+</html>
