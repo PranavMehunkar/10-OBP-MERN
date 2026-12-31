@@ -1,0 +1,464 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eff6ff;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .form-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 12px;
+            margin: 8px;
+        }
+
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        .employees {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .employee {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .editBtn {
+            background: #2563eb;
+            color: white;
+            border: none;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Employee Management System</h2>
+
+        <div class="form-box">
+
+            <h3>Add Employee</h3>
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Employee Name"
+            >
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Email"
+            >
+
+            <input
+                type="text"
+                id="phone"
+                placeholder="Phone"
+            >
+
+            <button id="addBtn">Add Employee</button>
+
+        </div>
+
+        <p id="status"></p>
+
+        <div class="employees" id="employees"></div>
+
+    </div>
+
+    <script>
+        let nameInput = document.getElementById("name");
+
+        let emailInput = document.getElementById("email");
+
+        let phoneInput = document.getElementById("phone");
+
+        let addBtn = document.getElementById("addBtn");
+
+        let status = document.getElementById("status");
+
+        let employees = document.getElementById("employees");
+
+        let employeeList = [];
+
+        let isLoading = false;
+
+
+        // PART A 
+
+        function getEmployees() {
+
+            status.textContent = "Loading employees...";
+
+            let url = "https://jsonplaceholder.typicode.com/users";
+
+            fetch(url)
+
+            .then((response) => {
+
+                if (!response.ok) {
+
+                    throw new Error("Failed to fetch employees");
+
+                }
+
+                return response.json();
+
+            })
+
+            .then((data) => {
+
+                console.log(data);
+
+                employeeList = data;
+
+                status.textContent = "Employees loaded successfully";
+
+                displayEmployees(employeeList);
+
+            })
+
+            .catch((error) => {
+
+                console.log(error);
+
+                status.textContent = "Something went wrong while fetching employees";
+
+            });
+
+        }
+
+
+
+        function displayEmployees(list) {
+
+            employees.innerHTML = "";
+
+            for (let i = 0; i < list.length; i++) {
+
+                let id = list[i].id;
+
+                let name = list[i].name;
+
+                let email = list[i].email;
+
+                let phone = list[i].phone;
+
+                let company = list[i].company.name;
+
+                let el = document.createElement("div");
+
+                el.className = "employee";
+
+                el.innerHTML = `
+
+                    <h3>${name}</h3>
+
+                    <p><b>Email:</b> ${email}</p>
+
+                    <p><b>Phone:</b> ${phone}</p>
+
+                    <p><b>Company:</b> ${company}</p>
+
+                    <button class="editBtn">Edit</button>
+
+                `;
+
+
+
+                let editBtn = el.querySelector(".editBtn");
+
+                editBtn.addEventListener("click", function() {
+
+                    editEmployee(id);
+
+                });
+
+
+                employees.appendChild(el);
+
+            }
+
+        }
+
+
+        // PART B 
+
+        function addEmployee() {
+
+            if (isLoading) return;
+
+            let name = nameInput.value.trim();
+
+            let email = emailInput.value.trim();
+
+            let phone = phoneInput.value.trim();
+
+
+
+            if (name === "" || email === "" || phone === "") {
+
+                status.textContent = "Please fill all fields";
+
+                return;
+
+            }
+
+            isLoading = true;
+
+            addBtn.disabled = true;
+
+            status.textContent = "Adding employee...";
+
+
+            let url = "https://jsonplaceholder.typicode.com/users";
+
+            fetch(url, {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type": "application/json"
+
+                },
+
+                body: JSON.stringify({
+
+                    name: name,
+
+                    email: email,
+
+                    phone: phone
+
+                })
+
+            })
+
+            .then((response) => {
+
+                if (!response.ok) {
+
+                    throw new Error("Failed to add employee");
+
+                }
+
+                return response.json();
+
+            })
+
+            .then((data) => {
+
+                console.log(data);
+
+                employeeList.unshift({
+
+                    ...data,
+
+                    company: {
+
+                        name: "Not specified"
+
+                    }
+
+                });
+
+                displayEmployees(employeeList);
+
+                nameInput.value = "";
+
+                emailInput.value = "";
+
+                phoneInput.value = "";
+
+                status.textContent = "Employee added successfully";
+
+            })
+
+            .catch((error) => {
+
+                console.log(error);
+
+                status.textContent = "Something went wrong while adding employee";
+
+            })
+
+            .finally(() => {
+
+                isLoading = false;
+
+                addBtn.disabled = false;
+
+            });
+
+        }
+
+
+        // PART C 
+
+        function editEmployee(id) {
+
+            if (isLoading) return;
+
+            let employee = employeeList.find((emp) => {
+
+                return emp.id === id;
+
+            });
+
+            if (!employee) return;
+
+            let newName = prompt("Enter new employee name:", employee.name);
+
+            if (newName === null) return;
+
+            newName = newName.trim();
+
+            if (newName === "") {
+
+                status.textContent = "Name cannot be empty";
+
+                return;
+
+            }
+
+
+            let newEmail = prompt("Enter new email:", employee.email);
+
+            if (newEmail === null) return;
+
+            newEmail = newEmail.trim();
+
+            if (newEmail === "") {
+
+                status.textContent = "Email cannot be empty";
+
+                return;
+
+            }
+
+
+            isLoading = true;
+
+            status.textContent = "Updating employee...";
+
+
+            let url = `https://jsonplaceholder.typicode.com/users/${id}`;
+
+            fetch(url, {
+
+                method: "PUT",
+
+                headers: {
+
+                    "Content-Type": "application/json"
+
+                },
+
+                body: JSON.stringify({
+
+                    id: id,
+
+                    name: newName,
+
+                    email: newEmail,
+
+                    phone: employee.phone,
+
+                    company: employee.company
+
+                })
+
+            })
+
+            .then((response) => {
+
+                if (!response.ok) {
+
+                    throw new Error("Failed to update employee");
+
+                }
+
+                return response.json();
+
+            })
+
+            .then((data) => {
+
+                console.log(data);
+
+                employeeList = employeeList.map((emp) => {
+
+                    if (emp.id === id) {
+
+                        return {
+
+                            ...emp,
+
+                            ...data
+
+                        };
+
+                    }
+
+                    return emp;
+
+                });
+
+                displayEmployees(employeeList);
+
+                status.textContent = "Employee updated successfully";
+
+            })
+
+            .catch((error) => {
+
+                console.log(error);
+
+                status.textContent = "Something went wrong while updating employee";
+
+            })
+
+            .finally(() => {
+
+                isLoading = false;
+
+            });
+
+        }
+
+
+        addBtn.addEventListener("click", addEmployee);
+
+        getEmployees();
+
+    </script>
+
+</body>
+</html>

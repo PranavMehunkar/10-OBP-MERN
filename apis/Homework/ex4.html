@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo Manager</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f8fafc;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .form-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input {
+            padding: 12px;
+            width: 70%;
+        }
+
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        .todo {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .deleteBtn {
+            background: #dc2626;
+            color: white;
+            border: none;
+        }
+
+        .completed {
+            color: green;
+        }
+
+        .pending {
+            color: orange;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Todo Manager</h2>
+
+        <div class="form-box">
+
+            <input
+                type="text"
+                id="todoInput"
+                placeholder="Enter a new task"
+            >
+
+            <button id="addBtn">Add Todo</button>
+
+        </div>
+
+        <p id="status"></p>
+
+        <div id="todos"></div>
+
+    </div>
+
+    <script>
+        let todoInput = document.getElementById("todoInput");
+
+        let addBtn = document.getElementById("addBtn");
+
+        let status = document.getElementById("status");
+
+        let todos = document.getElementById("todos");
+
+        let todoList = [];
+
+
+        // PART A 
+
+        function getTodos() {
+
+            status.textContent = "Loading todos...";
+
+            let url = "https://jsonplaceholder.typicode.com/todos";
+
+            fetch(url)
+
+            .then((response) => {
+
+                if (!response.ok) {
+
+                    throw new Error("Failed to fetch todos");
+
+                }
+
+                return response.json();
+
+            })
+
+            .then((data) => {
+
+                console.log(data);
+
+                todoList = data.slice(0, 10);
+
+                status.textContent = "Todos loaded successfully";
+
+                displayTodos(todoList);
+
+            })
+
+            .catch((error) => {
+
+                console.log(error);
+
+                status.textContent = "Something went wrong while fetching todos";
+
+            });
+
+        }
+
+
+
+        function displayTodos(list) {
+
+            todos.innerHTML = "";
+
+            for (let i = 0; i < list.length; i++) {
+
+                let id = list[i].id;
+
+                let title = list[i].title;
+
+                let completed = list[i].completed;
+
+                let el = document.createElement("div");
+
+                el.className = "todo";
+
+                el.innerHTML = `
+
+                    <div>
+
+                        <h3>${title}</h3>
+
+                        <p class="${completed ? 'completed' : 'pending'}">
+
+                            Status: ${completed ? "Completed" : "Pending"}
+
+                        </p>
+
+                    </div>
+
+                    <button class="deleteBtn">Delete</button>
+
+                `;
+
+
+                let deleteBtn = el.querySelector(".deleteBtn");
+
+                deleteBtn.addEventListener("click", function() {
+
+                    deleteTodo(id, el);
+
+                });
+
+
+                todos.appendChild(el);
+
+            }
+
+        }
+
+
+        // PART B 
+
+        function addTodo() {
+
+            let title = todoInput.value.trim();
+
+            if (title === "") {
+
+                status.textContent = "Please enter a task";
+
+                return;
+
+            }
+
+            status.textContent = "Adding todo...";
+
+            let url = "https://jsonplaceholder.typicode.com/todos";
+
+            fetch(url, {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type": "application/json"
+
+                },
+
+                body: JSON.stringify({
+
+                    title: title,
+
+                    completed: false,
+
+                    userId: 1
+
+                })
+
+            })
+
+            .then((response) => {
+
+                if (!response.ok) {
+
+                    throw new Error("Failed to add todo");
+
+                }
+
+                return response.json();
+
+            })
+
+            .then((data) => {
+
+                console.log(data);
+
+                todoList.unshift(data);
+
+                displayTodos(todoList);
+
+                todoInput.value = "";
+
+                status.textContent = "Todo added successfully";
+
+            })
+
+            .catch((error) => {
+
+                console.log(error);
+
+                status.textContent = "Something went wrong while adding todo";
+
+            });
+
+        }
+
+
+        // PART C 
+
+        function deleteTodo(id, element) {
+
+            status.textContent = "Deleting todo...";
+
+            let url = `https://jsonplaceholder.typicode.com/todos/${id}`;
+
+            fetch(url, {
+
+                method: "DELETE"
+
+            })
+
+            .then((response) => {
+
+                if (!response.ok) {
+
+                    throw new Error("Failed to delete todo");
+
+                }
+
+                return response.json();
+
+            })
+
+            .then((data) => {
+
+                console.log(data);
+
+                todoList = todoList.filter((todo) => {
+
+                    return todo.id !== id;
+
+                });
+
+                element.remove();
+
+                status.textContent = "Todo deleted successfully";
+
+            })
+
+            .catch((error) => {
+
+                console.log(error);
+
+                status.textContent = "Something went wrong while deleting todo";
+
+            });
+
+        }
+
+
+        addBtn.addEventListener("click", addTodo);
+
+
+        todoInput.addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+
+                addTodo();
+
+            }
+
+        });
+
+
+        getTodos();
+
+    </script>
+
+</body>
+</html>
