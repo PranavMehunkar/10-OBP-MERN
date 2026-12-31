@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blog Manager</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #fff7ed;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .post {
+            background: white;
+            padding: 18px;
+            margin: 12px 0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        .deleteBtn {
+            background: #dc2626;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Blog Manager</h2>
+
+        <p id="status"></p>
+
+        <div id="posts"></div>
+
+    </div>
+
+    <script>
+        let status = document.getElementById("status");
+
+        let posts = document.getElementById("posts");
+
+
+        function getPosts() {
+
+            status.textContent = "Loading posts...";
+
+            let url = "https://jsonplaceholder.typicode.com/posts";
+
+            fetch(url)
+
+            .then((response) => {
+
+                if (!response.ok) {
+
+                    throw new Error("Failed to fetch posts");
+
+                }
+
+                return response.json();
+
+            })
+
+            .then((data) => {
+
+                console.log(data);
+
+                let firstTenPosts = data.slice(0, 10);
+
+                status.textContent = "Posts loaded successfully";
+
+                displayPosts(firstTenPosts);
+
+            })
+
+            .catch((error) => {
+
+                console.log(error);
+
+                status.textContent = "Something went wrong while loading posts";
+
+            });
+
+        }
+
+
+        function displayPosts(postList) {
+
+            posts.innerHTML = "";
+
+            for (let i = 0; i < postList.length; i++) {
+
+                let id = postList[i].id;
+
+                let title = postList[i].title;
+
+                let el = document.createElement("div");
+
+                el.className = "post";
+
+                el.innerHTML = `
+
+                    <div>
+
+                        <h3>${title}</h3>
+
+                        <p>Post ID: ${id}</p>
+
+                    </div>
+
+                    <button class="deleteBtn">
+
+                        Delete
+
+                    </button>
+
+                `;
+
+
+                let deleteBtn = el.querySelector(".deleteBtn");
+
+                deleteBtn.addEventListener("click", function() {
+
+                    deletePost(id, el);
+
+                });
+
+
+                posts.appendChild(el);
+
+            }
+
+        }
+
+
+        function deletePost(id, element) {
+
+            status.textContent = "Deleting post...";
+
+            let url = `https://jsonplaceholder.typicode.com/posts/${id}`;
+
+            fetch(url, {
+
+                method: "DELETE"
+
+            })
+
+            .then((response) => {
+
+                if (!response.ok) {
+
+                    throw new Error("Failed to delete post");
+
+                }
+
+                return response.json();
+
+            })
+
+            .then((data) => {
+
+                console.log(data);
+
+                element.remove();
+
+                status.textContent = `Post ${id} deleted successfully`;
+
+            })
+
+            .catch((error) => {
+
+                console.log(error);
+
+                status.textContent = "Something went wrong while deleting the post";
+
+            });
+
+        }
+
+
+        getPosts();
+
+    </script>
+
+</body>
+</html>

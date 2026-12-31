@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Blog Post</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eff6ff;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input, textarea {
+            width: 95%;
+            padding: 12px;
+            margin: 10px 0;
+        }
+
+        textarea {
+            height: 120px;
+        }
+
+        button {
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            background: #dbeafe;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Create Blog Post</h2>
+
+        <input
+            type="text"
+            id="title"
+            placeholder="Post Title"
+        >
+
+        <textarea
+            id="body"
+            placeholder="Write your post..."
+        ></textarea>
+
+        <button id="submitBtn">Publish Post</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        let tit=document.getElementById('title');
+        let text=document.getElementById('body');
+        let btn=document.getElementById('submitBtn');
+        let result=document.getElementById('result');
+
+        let reBody={userId:1};
+        btn.addEventListener('click',function(event)
+        {
+            result.textContent="Post is loading";
+            if(!tit.value)
+            {
+                alert("please enter title");
+                return;
+            }
+            else{
+                reBody.title=tit.value;
+            }
+            if(!text.value)
+            {
+                alert("please enter body");
+                return;
+            }
+            else{
+                reBody.body=text.value;
+            }
+            createPost();
+            result.innerHTML=
+                `<h3>Title of the post is ${tit.value}</h3>
+                <p>Description : ${text.value}</p>`;
+        })
+
+        function createPost()
+        {
+            const url='https://jsonplaceholder.typicode.com/posts';
+            fetch(url,{
+                method:'POST',
+                headers:{
+                    'Content-type':'application/json',
+                },
+                body:JSON.stringify(reBody)
+            })
+            .then(
+                (response)=>{
+                    return response.json();
+                }
+            )
+            .then(
+                (postCreated)=>{
+                    console.log(postCreated);
+                }
+            )
+        }
+    </script>
+</body>
+</html>
