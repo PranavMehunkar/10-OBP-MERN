@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Result Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        #result {
+            margin-top: 20px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Student Result Calculator</h2>
+
+        <button id="calculateBtn">
+            Calculate Result
+        </button>
+
+        <div id="result">
+            Result will appear here.
+        </div>
+    </div>
+
+    <script>
+        function getMarks()
+        {
+            return new Promise(
+                (resolve,reject)=>{
+                    setTimeout(
+                        function(){
+                            resolve({
+                                math:33,
+                                science:50,
+                                art:100
+                            })
+                        },2000
+                    )
+                }
+            )
+        }
+
+        function getMarks1()
+        {
+            return new Promise(
+                (resolve,reject)=>{
+                    setTimeout(
+                        function(){
+                            resolve({
+                                math:30,
+                                science:57,
+                                art:10
+                            })
+                        },2000
+                    )
+                }
+            )
+        }
+
+        function getMarks2()
+        {
+            return new Promise(
+                (resolve,reject)=>{
+                    setTimeout(
+                        function(){
+                            resolve({
+                                math:90,
+                                science:0,
+                                art:10
+                            })
+                        },2000
+                    )
+                }
+            )
+        }
+
+        function getMarks3()
+        {
+            return new Promise(
+                (resolve,reject)=>{
+                    setTimeout(
+                        function(){
+                            resolve({
+                                math:13,
+                                science:15,
+                                art:100
+                            })
+                        },2000
+                    )
+                }
+            )
+        }
+
+
+        async function calcRes(){
+            try{
+                let marks=await getMarks();
+                let tot=(marks.math+marks.science+marks.art);
+                let avrg=tot/3;
+                console.log('exam1',tot,avrg);
+
+                let marks1=await getMarks1();
+                let tot1=(marks1.math+marks1.science+marks1.art);
+                let avrg1=tot1/3;
+                console.log('exam2',tot1,avrg1);
+            }
+            catch(error)
+            {
+
+            }
+        }
+
+        calcRes();
+
+    </script>
+
+</body>
+</html>

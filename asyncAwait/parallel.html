@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard Loader</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f8fafc;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .section {
+            background: #f1f5f9;
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 5px;
+        }
+
+        #output {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>My Dashboard</h2>
+
+        <button id="loadBtn">
+            Load Dashboard
+        </button>
+
+        <div id="output">
+            Dashboard data will appear here.
+        </div>
+    </div>
+
+    <script>
+        function getUser()
+        {
+            return new Promise((resolve,reject)=>{
+                setTimeout(function(){
+                    resolve({
+                        id:1,
+                        name:'Rajat'
+                    })
+                },2000)
+            })
+        }
+
+        function getProduct()
+        {
+            return new Promise((resolve,reject)=>{
+                setTimeout(function(){
+                    resolve({
+                        pid:1,
+                        pname:'Mouse',
+                        pprice:300
+                    })
+                },3000)
+            })
+        }
+
+        function getDescription()
+        {
+            return new Promise((resolve,reject)=>{
+                setTimeout(function(){
+                    resolve("This is error message")
+                },1000)
+            })
+        }
+  
+        async function loadDashboard() 
+        {
+            try{
+                let resArray=await Promise.all([getProduct(),getDescription(),getUser()])
+                console.log(resArray);
+            }
+            catch(error)
+            {
+                console.log(error);
+            }
+        }
+
+        loadDashboard();
+    </script>
+
+</body>
+</html>

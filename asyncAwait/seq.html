@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Shopping Checkout</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #7c3aed;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #output {
+            margin-top: 20px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Shopping Checkout</h2>
+
+        <button id="checkoutBtn">
+            Start Checkout
+        </button>
+
+        <div id="output">
+            Checkout not started.
+        </div>
+    </div>
+
+    <script>
+        function getUser()
+        {
+            return new Promise(
+                (resolve,reject)=>{
+                    setTimeout(
+                        function(){
+                            resolve({
+                                Name:"Rahul",
+                                UserID:101
+                            })
+                        },1000
+                    )
+                }
+            )
+        }
+
+        function getCart(userId)
+        {
+            return new Promise(
+                (resolve,reject)=>{
+                    setTimeout(
+                        function(){
+                            resolve({
+                                Product:"Keyboard",
+                                Price:"₹1500",
+                                Quantity:2
+                            })
+                        },2000
+                    )
+                }
+            )
+        }
+
+        function generateBill(cart)
+        {
+            return new Promise(
+                (resolve,reject)=>{
+                    setTimeout(
+                        function(){
+                            let tot=Price*Quantity;
+                            resolve(tot)
+                        },1000
+                    )
+                }
+            )
+        }
+
+        async function checkout(){
+                await getUser();
+                await getCart();
+                await generateBill();
+        }
+
+        checkout();
+
+    </script>
+
+</body>
+</html>

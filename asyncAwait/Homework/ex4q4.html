@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Application</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e293b;
+        }
+
+        .loading {
+            text-align: center;
+            color: #2563eb;
+            font-weight: bold;
+            margin: 20px;
+        }
+
+        .section {
+            background: #f8fafc;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+        }
+
+        h2 {
+            color: #2563eb;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Shopping Application</h1>
+
+        <p id="loading" class="loading">
+            Loading product information...
+        </p>
+
+        <p id="error" class="error"></p>
+
+        <div id="results" style="display: none;">
+
+            <div class="section">
+                <h2>Product Details</h2>
+                <div id="productDetails"></div>
+            </div>
+
+            <div class="section">
+                <h2>Customer Reviews</h2>
+                <div id="customerReviews"></div>
+            </div>
+
+            <div class="section">
+                <h2>Product Ratings</h2>
+                <div id="productRatings"></div>
+            </div>
+
+            <div class="section">
+                <h2>Related Products</h2>
+                <div id="relatedProducts"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        function getProductDetails() {
+            return new Promise((resolve) => {
+
+                setTimeout(() => {
+
+                    resolve({
+                        id: 101,
+                        name: "Wireless Headphones",
+                        price: 1999,
+                        brand: "Sony",
+                        availability: "In Stock"
+                    });
+
+                }, 2000);
+
+            });
+        }
+
+
+
+        function getCustomerReviews() {
+            return new Promise((resolve) => {
+
+                setTimeout(() => {
+
+                    resolve([
+                        "Excellent sound quality!",
+                        "Very comfortable to wear.",
+                        "Good value for money."
+                    ]);
+
+                }, 3000);
+
+            });
+        }
+
+
+
+        function getProductRatings() {
+            return new Promise((resolve) => {
+
+                setTimeout(() => {
+
+                    resolve({
+                        averageRating: 4.5,
+                        totalReviews: 250,
+                        fiveStars: 180,
+                        fourStars: 50
+                    });
+
+                }, 1500);
+
+            });
+        }
+
+
+
+        function getRelatedProducts() {
+            return new Promise((resolve) => {
+
+                setTimeout(() => {
+
+                    resolve([
+                        "Bluetooth Speaker - ₹1499",
+                        "Wireless Earbuds - ₹999",
+                        "Headphone Stand - ₹499"
+                    ]);
+
+                }, 2500);
+
+            });
+        }
+
+
+
+        async function loadShoppingData() {
+
+            let loading = document.getElementById("loading");
+            let error = document.getElementById("error");
+            let results = document.getElementById("results");
+
+            try {
+
+                loading.style.display = "block";
+                results.style.display = "none";
+                error.textContent = "";
+
+                let [
+                    product,
+                    reviews,
+                    ratings,
+                    related
+                ] = await Promise.all([
+
+                    getProductDetails(),
+                    getCustomerReviews(),
+                    getProductRatings(),
+                    getRelatedProducts()
+
+                ]);
+
+
+
+                document.getElementById("productDetails").innerHTML = `
+                    <p>Product ID: ${product.id}</p>
+                    <p>Name: ${product.name}</p>
+                    <p>Price: ₹${product.price}</p>
+                    <p>Brand: ${product.brand}</p>
+                    <p>Availability: ${product.availability}</p>
+                `;
+
+
+
+                document.getElementById("customerReviews").innerHTML =
+                    reviews.map(review => `<p>• ${review}</p>`).join("");
+
+
+
+                document.getElementById("productRatings").innerHTML = `
+                    <p>Average Rating: ${ratings.averageRating}/5</p>
+                    <p>Total Reviews: ${ratings.totalReviews}</p>
+                    <p>5 Star Ratings: ${ratings.fiveStars}</p>
+                    <p>4 Star Ratings: ${ratings.fourStars}</p>
+                `;
+
+
+
+                document.getElementById("relatedProducts").innerHTML =
+                    related.map(item => `<p>• ${item}</p>`).join("");
+
+
+                results.style.display = "block";
+
+            }
+
+            catch (err) {
+
+                error.textContent = "Error loading shopping data: " + err;
+
+            }
+
+            finally {
+
+                loading.style.display = "none";
+
+            }
+
+        }
+
+
+
+        loadShoppingData();
+
+    </script>
+
+</body>
+</html>
