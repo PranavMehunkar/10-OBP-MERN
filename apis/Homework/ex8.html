@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #e0f2fe;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        input {
+            padding: 12px;
+            width: 65%;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 12px 18px;
+            cursor: pointer;
+            background: #0284c7;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:disabled {
+            background: gray;
+            cursor: not-allowed;
+        }
+
+        .weather {
+            margin-top: 25px;
+            background: #f0f9ff;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .temperature {
+            font-size: 45px;
+            font-weight: bold;
+        }
+
+        .weather img {
+            width: 100px;
+        }
+
+        #status {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Weather Dashboard</h2>
+
+        <input
+            type="text"
+            id="cityInput"
+            placeholder="Enter city name"
+        >
+
+        <button id="searchBtn">Search</button>
+
+        <p id="status"></p>
+
+        <div class="weather" id="weather"></div>
+
+    </div>
+
+    <script>
+        const API_KEY = "YOUR_API_KEY";
+
+        const cityInput = document.getElementById("cityInput");
+        const searchBtn = document.getElementById("searchBtn");
+        const status = document.getElementById("status");
+        const weather = document.getElementById("weather");
+
+        async function getWeather() {
+
+            const city = cityInput.value.trim();
+
+            if (city === "") {
+                status.textContent = "Please enter a city name.";
+                weather.innerHTML = "";
+                return;
+            }
+
+            weather.innerHTML = "";
+
+            status.textContent = "Loading weather information...";
+
+            searchBtn.disabled = true;
+
+            try {
+
+                const url =
+                    `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`;
+
+                const response = await fetch(url);
+
+                if (!response.ok) {
+
+                    if (response.status === 404) {
+                        throw new Error("City not found. Please enter a valid city name.");
+                    }
+
+                    if (response.status === 401) {
+                        throw new Error("Invalid API key. Please check your API key.");
+                    }
+
+                    throw new Error("Unable to fetch weather information.");
+
+                }
+
+                const data = await response.json();
+
+                const cityName = data.name;
+                const temperature = data.main.temp;
+                const feelsLike = data.main.feels_like;
+                const humidity = data.main.humidity;
+                const windSpeed = data.wind.speed;
+                const description = data.weather[0].description;
+                const icon = data.weather[0].icon;
+
+                weather.innerHTML = `
+                    <h2>${cityName}</h2>
+
+                    <img
+                        src="https://openweathermap.org/img/wn/${icon}@2x.png"
+                        alt="${description}"
+                    >
+
+                    <div class="temperature">
+                        ${temperature.toFixed(1)}°C
+                    </div>
+
+                    <p>
+                        <strong>Feels Like:</strong>
+                        ${feelsLike.toFixed(1)}°C
+                    </p>
+
+                    <p>
+                        <strong>Description:</strong>
+                        ${description}
+                    </p>
+
+                    <p>
+                        <strong>Humidity:</strong>
+                        ${humidity}%
+                    </p>
+
+                    <p>
+                        <strong>Wind Speed:</strong>
+                        ${windSpeed} m/s
+                    </p>
+                `;
+
+                status.textContent = "Weather information loaded successfully!";
+
+            } catch (error) {
+
+                status.textContent = error.message;
+                weather.innerHTML = "";
+
+            } finally {
+
+                searchBtn.disabled = false;
+
+            }
+
+        }
+
+        searchBtn.addEventListener("click", getWeather);
+
+        cityInput.addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+                getWeather();
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

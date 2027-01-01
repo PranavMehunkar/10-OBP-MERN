@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>News Search</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        input {
+            padding: 12px;
+            width: 70%;
+        }
+
+        button {
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+
+        .articles {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .article {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+        }
+
+        .article img {
+            width: 100%;
+            max-height: 180px;
+            object-fit: cover;
+        }
+
+        .article a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .article a:hover {
+            text-decoration: underline;
+        }
+
+        @media(max-width: 600px) {
+            .articles {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>News Search</h2>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search news topic"
+        >
+
+        <button id="searchBtn">Search News</button>
+
+        <p id="status"></p>
+
+        <div class="articles" id="articles"></div>
+
+    </div>
+
+    <script>
+        const API_KEY = "YOUR_API_KEY";
+
+        const API_URL = "https://newsapi.org/v2/everything";
+
+        const searchInput = document.getElementById("searchInput");
+        const searchBtn = document.getElementById("searchBtn");
+        const status = document.getElementById("status");
+        const articlesDiv = document.getElementById("articles");
+
+
+        async function searchNews() {
+
+            const topic = searchInput.value.trim();
+
+
+            if (topic === "") {
+
+                status.innerText = "Please enter a news topic!";
+                status.style.color = "red";
+
+                return;
+
+            }
+
+
+            articlesDiv.innerHTML = "";
+
+            status.innerText = "Loading news...";
+            status.style.color = "blue";
+
+            searchBtn.disabled = true;
+
+            try {
+
+
+                const url = `${API_URL}?q=${encodeURIComponent(topic)}&sortBy=publishedAt&pageSize=20&apiKey=${API_KEY}`;
+
+                const response = await fetch(url);
+
+
+                if (!response.ok) {
+
+                    throw new Error("Unable to fetch news. Check your API key or try again.");
+
+                }
+
+                const data = await response.json();
+
+
+                if (data.status !== "ok") {
+
+                    throw new Error(data.message || "Something went wrong!");
+
+                }
+
+
+                if (!data.articles || data.articles.length === 0) {
+
+                    status.innerText = "No articles found for this topic.";
+                    status.style.color = "orange";
+
+                    return;
+
+                }
+
+
+                displayArticles(data.articles);
+
+                status.innerText = `Found ${data.articles.length} articles.`;
+                status.style.color = "green";
+
+            }
+
+            catch (error) {
+
+                status.innerText = "Error: " + error.message;
+                status.style.color = "red";
+
+            }
+
+            finally {
+
+                searchBtn.disabled = false;
+
+            }
+
+        }
+
+
+
+        function displayArticles(articles) {
+
+            articlesDiv.innerHTML = "";
+
+            articles.forEach(article => {
+
+                const card = document.createElement("div");
+
+                card.className = "article";
+
+
+                const img = document.createElement("img");
+
+                img.src = article.urlToImage || "https://placehold.co/600x300?text=No+Image";
+
+                img.alt = article.title || "News image";
+
+                img.onerror = function() {
+                    this.src = "https://placehold.co/600x300?text=Image+Unavailable";
+                };
+
+
+                const title = document.createElement("h3");
+
+                const titleLink = document.createElement("a");
+
+                titleLink.innerText = article.title || "No title available";
+
+                titleLink.href = article.url;
+
+                titleLink.target = "_blank";
+
+                titleLink.rel = "noopener noreferrer";
+
+                title.appendChild(titleLink);
+
+
+                const description = document.createElement("p");
+
+                description.innerText =
+                    article.description || "No description available.";
+
+
+                const source = document.createElement("p");
+
+                source.innerText =
+                    "Source: " + (article.source?.name || "Unknown");
+
+
+                const date = document.createElement("p");
+
+                date.innerText =
+                    "Published: " +
+                    (article.publishedAt
+                        ? new Date(article.publishedAt).toLocaleDateString()
+                        : "Date unavailable");
+
+
+                const link = document.createElement("a");
+
+                link.href = article.url;
+
+                link.innerText = "Read Full Article";
+
+                link.target = "_blank";
+
+                link.rel = "noopener noreferrer";
+
+
+                card.appendChild(img);
+                card.appendChild(title);
+                card.appendChild(description);
+                card.appendChild(source);
+                card.appendChild(date);
+                card.appendChild(link);
+
+                articlesDiv.appendChild(card);
+
+            });
+
+        }
+
+
+
+        searchBtn.addEventListener("click", searchNews);
+
+
+
+        searchInput.addEventListener("keypress", function(event) {
+
+            if (event.key === "Enter") {
+
+                searchNews();
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

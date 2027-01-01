@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HTTP Method Tester</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f8fafc;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 650px;
+            background: white;
+            padding: 25px;
+            margin: auto;
+            border-radius: 12px;
+        }
+
+        button {
+            padding: 12px 18px;
+            margin: 5px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background: #2563eb;
+            color: white;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e2e8f0;
+            min-height: 100px;
+            border-radius: 8px;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        #status {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>HTTP Method Tester</h2>
+
+        <button id="getBtn">GET</button>
+        <button id="postBtn">POST</button>
+        <button id="putBtn">PUT</button>
+        <button id="deleteBtn">DELETE</button>
+
+        <p id="status"></p>
+
+        <div class="result">
+            <pre id="response"></pre>
+        </div>
+
+    </div>
+
+    <script>
+        const API_URL = "https://jsonplaceholder.typicode.com/posts";
+
+        const statusText = document.getElementById("status");
+        const responseText = document.getElementById("response");
+
+        const buttons = document.querySelectorAll("button");
+
+        async function makeRequest(url, method, data = null) {
+
+            statusText.textContent = "Loading... Please wait.";
+            responseText.textContent = "";
+
+            buttons.forEach(button => button.disabled = true);
+
+            try {
+
+                const options = {
+                    method: method,
+                    headers: {
+                        "Content-Type": "application/json"
+                    }
+                };
+
+                if (data !== null) {
+                    options.body = JSON.stringify(data);
+                }
+
+                const response = await fetch(url, options);
+
+                let result = null;
+
+                const responseBody = await response.text();
+
+                if (responseBody) {
+                    result = JSON.parse(responseBody);
+                }
+
+                statusText.textContent =
+                    "HTTP Status Code: " + response.status +
+                    " | Status Text: " + response.statusText;
+
+                responseText.textContent =
+                    JSON.stringify(result, null, 4) || "No response body.";
+
+            } catch (error) {
+
+                statusText.textContent = "Network Error!";
+                responseText.textContent =
+                    "Something went wrong: " + error.message;
+
+            } finally {
+
+                buttons.forEach(button => button.disabled = false);
+
+            }
+        }
+
+        document.getElementById("getBtn").addEventListener("click", () => {
+
+            makeRequest(API_URL + "/1", "GET");
+
+        });
+
+        document.getElementById("postBtn").addEventListener("click", () => {
+
+            const newPost = {
+                title: "My New Post",
+                body: "This is a new post created using POST method.",
+                userId: 1
+            };
+
+            makeRequest(API_URL, "POST", newPost);
+
+        });
+
+        document.getElementById("putBtn").addEventListener("click", () => {
+
+            const updatedPost = {
+                id: 1,
+                title: "Updated Post",
+                body: "This post has been updated using PUT method.",
+                userId: 1
+            };
+
+            makeRequest(API_URL + "/1", "PUT", updatedPost);
+
+        });
+
+        document.getElementById("deleteBtn").addEventListener("click", () => {
+
+            makeRequest(API_URL + "/1", "DELETE");
+
+        });
+
+    </script>
+
+</body>
+</html>
