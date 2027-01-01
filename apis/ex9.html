@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .form-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        input {
+            padding: 12px;
+            margin: 8px;
+        }
+
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .students {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .student {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .editBtn {
+            background: #2563eb;
+            color: white;
+            border: none;
+        }
+
+        .deleteBtn {
+            background: #dc2626;
+            color: white;
+            border: none;
+        }
+
+        #status {
+            margin: 15px 0;
+        }
+
+        @media(max-width: 600px) {
+            .students {
+                grid-template-columns: 1fr;
+            }
+
+            input {
+                width: 85%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Management Dashboard</h1>
+
+        <div class="form-box">
+
+            <h2 id="formTitle">Add Student</h2>
+
+            <input
+                type="text"
+                id="studentName"
+                placeholder="Student Name"
+            >
+
+            <input
+                type="email"
+                id="studentEmail"
+                placeholder="Student Email"
+            >
+
+            <button id="addBtn">Add Student</button>
+
+            <button id="cancelBtn" style="display:none;">
+                Cancel Edit
+            </button>
+
+        </div>
+
+        <p id="status"></p>
+
+        <div class="students" id="students"></div>
+
+    </div>
+
+    <script>
+        const API = "https://jsonplaceholder.typicode.com/users";
+
+        const studentsDiv = document.getElementById("students");
+        const nameInput = document.getElementById("studentName");
+        const emailInput = document.getElementById("studentEmail");
+        const addBtn = document.getElementById("addBtn");
+        const status = document.getElementById("status");
+        const formTitle = document.getElementById("formTitle");
+        const cancelBtn = document.getElementById("cancelBtn");
+
+        let students = [];
+        let editId = null;
+        let requestRunning = false;
+
+        function showStatus(message, color = "black") {
+            status.innerText = message;
+            status.style.color = color;
+        }
+
+        function setLoading(loading) {
+            requestRunning = loading;
+            addBtn.disabled = loading;
+        }
+
+        // PART A:
+
+        async function fetchStudents() {
+
+            showStatus("Loading students...");
+
+            try {
+
+                const response = await fetch(API);
+
+                if (!response.ok) {
+                    throw new Error("Failed to fetch students");
+                }
+
+                const data = await response.json();
+
+                students = data;
+
+                displayStudents();
+
+                showStatus("Students loaded successfully!", "green");
+
+            } catch (error) {
+
+                showStatus("Error: " + error.message, "red");
+
+            }
+
+        }
+
+
+        function displayStudents() {
+
+            studentsDiv.innerHTML = "";
+
+            students.forEach(student => {
+
+                const card = document.createElement("div");
+                card.className = "student";
+
+                const name = document.createElement("h3");
+                name.textContent = student.name;
+
+                const email = document.createElement("p");
+                email.textContent = "Email: " + student.email;
+
+                const city = document.createElement("p");
+                city.textContent = "City: " + (student.address?.city || "N/A");
+
+                const editButton = document.createElement("button");
+                editButton.innerText = "Edit";
+                editButton.className = "editBtn";
+
+                editButton.addEventListener("click", () => {
+                    editStudent(student.id);
+                });
+
+                const deleteButton = document.createElement("button");
+                deleteButton.innerText = "Delete";
+                deleteButton.className = "deleteBtn";
+
+                deleteButton.addEventListener("click", () => {
+                    deleteStudent(student.id);
+                });
+
+                card.appendChild(name);
+                card.appendChild(email);
+                card.appendChild(city);
+                card.appendChild(editButton);
+                card.appendChild(deleteButton);
+
+                studentsDiv.appendChild(card);
+
+            });
+
+        }
+
+        // PART B
+
+        async function addStudent() {
+
+            if (requestRunning) return;
+
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim();
+
+            if (!name || !email) {
+                showStatus("Please enter name and email!", "red");
+                return;
+            }
+
+            setLoading(true);
+            showStatus("Adding student...");
+
+            try {
+
+                const response = await fetch(API, {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        address: {
+                            city: "Not specified"
+                        }
+                    })
+
+                });
+
+                if (!response.ok) {
+                    throw new Error("Failed to add student");
+                }
+
+                const newStudent = await response.json();
+
+                students.unshift(newStudent);
+
+                displayStudents();
+
+                nameInput.value = "";
+                emailInput.value = "";
+
+                showStatus("Student added successfully!", "green");
+
+            } catch (error) {
+
+                showStatus("Error: " + error.message, "red");
+
+            } finally {
+
+                setLoading(false);
+
+            }
+
+        }
+
+        // PART C
+
+        function editStudent(id) {
+
+            const student = students.find(s => s.id === id);
+
+            if (!student) return;
+
+            editId = id;
+
+            nameInput.value = student.name;
+            emailInput.value = student.email;
+
+            formTitle.innerText = "Update Student";
+            addBtn.innerText = "Update Student";
+            cancelBtn.style.display = "inline-block";
+
+        }
+
+
+        async function updateStudent() {
+
+            if (requestRunning) return;
+
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim();
+
+            if (!name || !email) {
+                showStatus("Please enter name and email!", "red");
+                return;
+            }
+
+            setLoading(true);
+            showStatus("Updating student...");
+
+            try {
+
+                const response = await fetch(`${API}/${editId}`, {
+
+                    method: "PUT",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        name: name,
+                        email: email
+                    })
+
+                });
+
+                if (!response.ok) {
+                    throw new Error("Failed to update student");
+                }
+
+                const updatedStudent = await response.json();
+
+                students = students.map(student => {
+
+                    if (student.id === editId) {
+                        return {
+                            ...student,
+                            ...updatedStudent
+                        };
+                    }
+
+                    return student;
+
+                });
+
+                displayStudents();
+
+                resetForm();
+
+                showStatus("Student updated successfully!", "green");
+
+            } catch (error) {
+
+                showStatus("Error: " + error.message, "red");
+
+            } finally {
+
+                setLoading(false);
+
+            }
+
+        }
+
+
+        function resetForm() {
+
+            editId = null;
+
+            nameInput.value = "";
+            emailInput.value = "";
+
+            formTitle.innerText = "Add Student";
+            addBtn.innerText = "Add Student";
+
+            cancelBtn.style.display = "none";
+
+        }
+
+        // PART D
+
+        async function deleteStudent(id) {
+
+            if (requestRunning) return;
+
+            if (!confirm("Are you sure you want to delete this student?")) {
+                return;
+            }
+
+            setLoading(true);
+            showStatus("Deleting student...");
+
+            try {
+
+                const response = await fetch(`${API}/${id}`, {
+
+                    method: "DELETE"
+
+                });
+
+                if (!response.ok) {
+                    throw new Error("Failed to delete student");
+                }
+
+                students = students.filter(student => student.id !== id);
+
+                displayStudents();
+
+                if (editId === id) {
+                    resetForm();
+                }
+
+                showStatus("Student deleted successfully!", "green");
+
+            } catch (error) {
+
+                showStatus("Error: " + error.message, "red");
+
+            } finally {
+
+                setLoading(false);
+
+            }
+
+        }
+
+
+        addBtn.addEventListener("click", () => {
+
+            if (editId !== null) {
+                updateStudent();
+            } else {
+                addStudent();
+            }
+
+        });
+
+        cancelBtn.addEventListener("click", resetForm);
+
+
+        fetchStudents();
+
+    </script>
+
+</body>
+</html>
